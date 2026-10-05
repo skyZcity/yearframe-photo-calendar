@@ -1,0 +1,9 @@
+# These rules apply to Workers Static Assets, not to Python's local server.
+# The HTML already has its own CSP. Do not replace it with script-src 'self':
+# this application deliberately embeds its script and stylesheet inline.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Robots-Tag: noindex, nofollow

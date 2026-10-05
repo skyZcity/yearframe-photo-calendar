@@ -7,6 +7,7 @@ Use a real HTTPS static server for production / Web Share support.
 """
 from __future__ import annotations
 import argparse
+import runpy
 import socket
 import threading
 import webbrowser
@@ -60,8 +61,11 @@ def main() -> None:
     if not 1024 <= args.port <= 65535:
         parser.error('端口必须为 1024–65535')
     root = Path(__file__).resolve().parent
-    if not (root/'index.html').is_file():
-        parser.error('缺少 index.html，请先运行 python3 build.py')
+    # Build from source so a stale generated page cannot hide recent fixes.
+    try:
+        runpy.run_path(str(root / 'build.py'), run_name='__main__')
+    except Exception as exc:
+        parser.exit(1, f'页面构建失败：{exc}\n')
     host = '0.0.0.0' if args.lan else '127.0.0.1'
     try:
         server = ThreadingHTTPServer((host, args.port), partial(AppHandler, directory=str(root)))

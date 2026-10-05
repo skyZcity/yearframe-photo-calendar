@@ -1,0 +1,18 @@
+{
+  "name": "yearframe-photo-calendar",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Yearframe H5 — restored light theme, v5 project import and clean print captions",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-workers.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "check": "node --test tests/workers-build.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

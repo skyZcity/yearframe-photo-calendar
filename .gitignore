@@ -22,3 +22,12 @@ tests/outputs/
 photos/
 uploads/
 private/
+
+# Cloudflare generated files and local secrets
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Built from src by build.py or npm run build; not a source file
+/index.html

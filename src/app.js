@@ -371,7 +371,6 @@ function drawCalendar(ctx,page,l,w,h) {
  });
  const summary=[];
  if(events.length)summary.push(events.map(e=>`${e.date.day}日 ${e.page.title}`).join('  ·  '));
- if(state.showLunar||state.showHolidays)summary.push(`${state.showLunar?'农历':''}${state.showLunar&&state.showHolidays?' / ':''}${state.showHolidays?'节假日':''}已标注`);
  if(summary.length)textLine(ctx,'●  '+summary.join('  ·  '),x,y+(l.portrait?598:772)*s,cw,18*s,events.length?accent:soft,400,'left',style.metaFamily||FONT);
 }
 function drawEvent(ctx,page,l) {
@@ -639,7 +638,7 @@ function downloadBlobDirect(blob,name){const url=URL.createObjectURL(blob),a=doc
 function saveProjectFile(){if(importing||exportBusy){toast('照片正在读取，读取完成后才能保存完整项目');return;}downloadBlob(new Blob([JSON.stringify(state)],{type:'application/json'}),`岁映_${state.year}_相册项目.yearframe.json`);toast('项目文件已生成，内含照片和编辑参数，请妥善保存');}
 function cleanEdit(edit={}){edit=edit&&typeof edit==='object'?edit:{};const e={...EDIT_DEFAULT};const ranges={zoom:[1,4],panX:[-1,1],panY:[-1,1],straighten:[-30,30],strength:[0,100],exposure:[-2,2],contrast:[-50,50],saturation:[-100,100],temp:[-50,50],tint:[-50,50],highlights:[-50,50],shadows:[-50,50],grain:[0,50],vignette:[0,50]};for(const[k,[a,b]]of Object.entries(ranges))if(Number.isFinite(edit[k]))e[k]=clamp(edit[k],a,b);e.rotation=[0,90,180,270].includes(edit.rotation)?edit.rotation:0;e.flipX=edit.flipX===-1?-1:1;e.preset=PRESETS.some(p=>p.id===edit.preset)?edit.preset:'original';return e;}
 async function validateProject(raw){
- if(!raw||![1,2,3,4].includes(raw.version)||raw.app!=='Yearframe'||!Array.isArray(raw.pages)||raw.pages.length<12||raw.pages.length>72||!raw.photos||typeof raw.photos!=='object'||Array.isArray(raw.photos))throw new Error('不是支持的岁映项目文件');
+ if(!raw||![1,2,3,4,5].includes(raw.version)||raw.app!=='Yearframe'||!Array.isArray(raw.pages)||raw.pages.length<12||raw.pages.length>72||!raw.photos||typeof raw.photos!=='object'||Array.isArray(raw.photos))throw new Error('不是支持的岁映项目文件');
  if(!Number.isInteger(raw.year)||raw.year<1900||raw.year>2100)throw new Error('项目年份无效');
  const result={version:VERSION,app:'Yearframe',year:raw.year,orientation:raw.orientation==='landscape'?'landscape':'portrait',weekStart:raw.weekStart===0?0:1,accent:ACCENTS.includes(raw.accent)?raw.accent:ACCENTS[0],showLunar:raw.showLunar!==false,showHolidays:raw.showHolidays!==false,pages:[],photos:{},photoOrder:[]};
  const seen=new Set(),months=new Set(),loaded=new Map();let total=0;
