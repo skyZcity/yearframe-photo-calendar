@@ -1,0 +1,24 @@
+# Machine-local files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.idea/
+.vscode/
+
+# Local test output and runtime logs
+tests/outputs/
+*.log
+
+# Photos, project backups and credentials must not be committed
+*.yearframe.json
+.env
+.env.*
+*.pem
+*.key
+photos/
+uploads/
+private/
