@@ -11,7 +11,7 @@ const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => resol
 const clone = obj => JSON.parse(JSON.stringify(obj));
 const MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 const EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const ACCENTS = ['#aa624d','#527561','#446b82','#a37a42','#5b526d','#333a36'];
+const ACCENTS = ['#b25836','#aa624d','#c28935','#5e7a63','#446b82','#5b526d','#38322e'];
 const MAX_FILE = 30 * 1024 * 1024;
 const MAX_TOTAL = 100 * 1024 * 1024;
 const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
