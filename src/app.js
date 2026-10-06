@@ -9,15 +9,29 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
 const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => resolve()));
 const clone = obj => JSON.parse(JSON.stringify(obj));
-const MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
-const EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans JP", "Malgun Gothic", sans-serif';
+const FONT_SERIF = '"Songti SC", "Source Han Serif SC", "Noto Serif SC", "STSong", "Hiragino Mincho ProN", "Yu Mincho", "Nanum Myeongjo", "Times New Roman", Georgia, serif';
+const FONT_KAITI = '"STKaiti", "KaiTi", "Kaiti SC", "BiauKai", "Hiragino Maru Gothic ProN", "YuKyokasho", "Nanum Pen Script", cursive';
+const FONT_ROUNDED = '"Hiragino Maru Gothic ProN", "YuGothic", "PingFang SC", "Microsoft YaHei", "NanumSquareRound", sans-serif';
+const FONT_MINCHO = '"Yu Mincho", "Hiragino Mincho ProN", "HiraMinProN-W3", "BIZ UDPMincho", "Songti SC", "Source Han Serif SC", serif';
+const FONT_KOREAN = '"Apple SD Gothic Neo", "NanumSquare", "Noto Sans KR", "Malgun Gothic", "PingFang SC", sans-serif';
+const FONT_CALLIGRAPHY = '"STXingkai", "Xingkai SC", "FZShuTi", "LiSu", "STKaiti", "YuKyokasho", cursive';
+const FONT_TYPEWRITER = '"Courier New", Courier, "SF Mono", Menlo, Monaco, Consolas, monospace';
+const FONT_EDITORIAL = 'Didot, "Bodoni MT", Cinzel, "Songti SC", "Source Han Serif SC", Georgia, serif';
+const FONT_POSTER = 'Impact, "Arial Black", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+const FONT_POETIC = '"PingFang SC", "Helvetica Neue", "Hiragino Sans", "Segoe UI Light", sans-serif';
+const FONT_DIARY = '"Chalkboard SE", "Comic Sans MS", "STKaiti", "Hiragino Maru Gothic ProN", "Nanum Pen Script", cursive';
+const FONT_CLASSICAL = '"STSong", "Songti SC", "Source Han Serif", "YuMincho", "Times New Roman", serif';
+
+const FONT = FONT_SANS;
+const SERIF = FONT_SERIF;
+const HAND = FONT_KAITI;
+const VERSION = 4;
 const ACCENTS = ['#b25836','#aa624d','#c28935','#5e7a63','#446b82','#5b526d','#38322e'];
 const MAX_FILE = 30 * 1024 * 1024;
 const MAX_TOTAL = 100 * 1024 * 1024;
-const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
-const SERIF = 'Georgia, "Times New Roman", serif';
-const HAND = '"STKaiti", "KaiTi", "Songti SC", "FZKai-Z03", cursive';
-const VERSION = 4;
+const MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+const EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PRESETS = [
  {id:'original',name:'原生 · 自然',short:'原生',description:'保留原片色彩',sat:1,con:1,lift:0,warm:0,tint:0,grain:0,vign:0},
  {id:'leica-classic',name:'徕卡风 · 经典',short:'徕卡经典',description:'较深黑位，克制色彩，温暖高光',sat:.9,con:1.17,lift:0,warm:4,tint:1,grain:0,vign:8},
@@ -42,13 +56,124 @@ const PRESETS = [
  {id:'dreamy-mist',name:'梦核 · 雾感',short:'梦核雾感',description:'轻雾柔焦、低对比、氛围感强',sat:.88,con:.86,lift:10,warm:3,tint:2,grain:2,vign:0,dreamy:true}
 ];
 const TEXT_STYLES = {
- modern:{label:'现代简约',titleFamily:FONT,titleWeight:600,captionFamily:FONT,metaFamily:FONT},
- serif:{label:'雅致衬线',titleFamily:SERIF,titleWeight:500,captionFamily:SERIF,metaFamily:SERIF},
- handwriting:{label:'手写温柔',titleFamily:HAND,titleWeight:500,captionFamily:HAND,metaFamily:FONT},
- editorial:{label:'杂志叙事',titleFamily:SERIF,titleWeight:700,captionFamily:FONT,metaFamily:FONT,letterSpacing:1.2},
- poem:{label:'诗集留白',titleFamily:SERIF,titleWeight:500,captionFamily:HAND,metaFamily:SERIF},
- caps:{label:'标题海报',titleFamily:FONT,titleWeight:700,captionFamily:FONT,metaFamily:FONT,letterSpacing:1.8}
+ modern:{label:'现代简约',titleFamily:FONT_SANS,titleWeight:600,captionFamily:FONT_SANS,captionWeight:400,metaFamily:FONT_SANS,desc:'清爽明朗'},
+ serif:{label:'雅致宋体',titleFamily:FONT_SERIF,titleWeight:500,captionFamily:FONT_SERIF,captionWeight:400,metaFamily:FONT_SERIF,desc:'文艺书卷'},
+ handwriting:{label:'手写温柔',titleFamily:FONT_KAITI,titleWeight:500,captionFamily:FONT_KAITI,captionWeight:400,metaFamily:FONT_SANS,desc:'手作温度'},
+ rounded:{label:'柔和圆体',titleFamily:FONT_ROUNDED,titleWeight:600,captionFamily:FONT_ROUNDED,captionWeight:500,metaFamily:FONT_ROUNDED,desc:'治愈甜润'},
+ wabi:{label:'日式和风',titleFamily:FONT_MINCHO,titleWeight:500,captionFamily:FONT_MINCHO,captionWeight:400,metaFamily:FONT_MINCHO,desc:'侘寂幽玄'},
+ korean:{label:'韩系感性',titleFamily:FONT_KOREAN,titleWeight:600,captionFamily:FONT_KOREAN,captionWeight:400,metaFamily:FONT_KOREAN,desc:'画报叙事'},
+ editorial:{label:'杂志画报',titleFamily:FONT_EDITORIAL,titleWeight:700,captionFamily:FONT_SANS,captionWeight:400,metaFamily:FONT_SANS,letterSpacing:1.2,desc:'时尚大片'},
+ poem:{label:'空灵诗集',titleFamily:FONT_SERIF,titleWeight:400,captionFamily:FONT_POETIC,captionWeight:300,metaFamily:FONT_SERIF,desc:'呼吸留白'},
+ typewriter:{label:'复古打字机',titleFamily:FONT_TYPEWRITER,titleWeight:500,captionFamily:FONT_TYPEWRITER,captionWeight:400,metaFamily:FONT_TYPEWRITER,desc:'胶片记忆'},
+ calligraphy:{label:'墨香行云',titleFamily:FONT_CALLIGRAPHY,titleWeight:500,captionFamily:FONT_CALLIGRAPHY,captionWeight:400,metaFamily:FONT_SERIF,desc:'笔走龙蛇'},
+ diary:{label:'手账随笔',titleFamily:FONT_DIARY,titleWeight:500,captionFamily:FONT_DIARY,captionWeight:400,metaFamily:FONT_SANS,desc:'日常松弛'},
+ caps:{label:'标题海报',titleFamily:FONT_POSTER,titleWeight:700,captionFamily:FONT_SANS,captionWeight:500,metaFamily:FONT_SANS,letterSpacing:1.8,desc:'视觉冲击'},
+ classical:{label:'宣纸古籍',titleFamily:FONT_CLASSICAL,titleWeight:600,captionFamily:FONT_CLASSICAL,captionWeight:400,metaFamily:FONT_CLASSICAL,desc:'古朴厚重'}
 };
+const CAL_LANGS = {
+ zh: {
+  name: '中文',
+  months: ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'],
+  daysMon: ['一','二','三','四','五','六','日'],
+  daysSun: ['日','一','二','三','四','五','六'],
+  weekdays: ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
+  kicker: 'MONTHLY CALENDAR',
+  eventKicker: 'A DAY TO REMEMBER',
+  defaultEventTitle: '我们的纪念日',
+  anniversary: (d) => `${d.originYear} — ${d.year}  ·  ${d.year-d.originYear} 周年`,
+  repeatNote: '从这一天起，值得每年纪念。',
+  singleNote: '为这一天，单独留下一页。',
+  futureNote: '所选日历年份早于最初纪念日期',
+  leapNote: '本年无 2 月 29 日 · 保留纪念，不标入月历'
+ },
+ ja: {
+  name: '日本語',
+  months: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+  wafu: ['睦月','如月','弥生','卯月','皐月','水無月','文月','葉月','長月','神無月','霜月','師走'],
+  daysMon: ['月','火','水','木','金','土','日'],
+  daysSun: ['日','月','火','水','木','金','土'],
+  weekdays: ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'],
+  kicker: 'カレンダー · CALENDAR',
+  eventKicker: '大切な日の記録 · MEMORY',
+  defaultEventTitle: '記念日',
+  anniversary: (d) => `${d.originYear} — ${d.year}  ·  ${d.year-d.originYear} 周年記念`,
+  repeatNote: 'この日から、毎年大切な記念日に。',
+  singleNote: 'この日のために、特別な一枚を。',
+  futureNote: '選択した年は記念日より前です',
+  leapNote: '今年は2月29日がありません'
+ },
+ ko: {
+  name: '한국어',
+  months: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+  daysMon: ['월','화','수','목','금','토','일'],
+  daysSun: ['일','월','화','수','목','금','토'],
+  weekdays: ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'],
+  kicker: '월간 캘린더 · CALENDAR',
+  eventKicker: '소중한 날의 기억 · MEMORY',
+  defaultEventTitle: '우리의 기념일',
+  anniversary: (d) => `${d.originYear} — ${d.year}  ·  ${d.year-d.originYear} 주년`,
+  repeatNote: '이 날부터, 매년 기억할 소중한 날.',
+  singleNote: '이 날을 위해, 소중히 남기는 한 장.',
+  futureNote: '선택한 연도가 원래 기념일보다 앞섭니다',
+  leapNote: '올해는 2월 29일이 없습니다'
+ },
+ en: {
+  name: 'English',
+  months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  daysMon: ['M','T','W','T','F','S','S'],
+  daysSun: ['S','M','T','W','T','F','S'],
+  weekdays: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  kicker: 'MONTHLY CALENDAR',
+  eventKicker: 'A DAY TO REMEMBER',
+  defaultEventTitle: 'Special Anniversary',
+  anniversary: (d) => `${d.originYear} — ${d.year}  ·  ${d.year-d.originYear}th Anniversary`,
+  repeatNote: 'A special day worth celebrating every year.',
+  singleNote: 'A dedicated page for a moment in time.',
+  futureNote: 'Selected year is earlier than the original date',
+  leapNote: 'No February 29 this year · kept as memory'
+ }
+};
+const JA_HOLIDAYS = {'01-01':'元日','01-14':'成人','02-11':'建国記念','02-14':'バレンタイン','02-23':'天皇誕生日','03-20':'春分','04-29':'昭和の日','05-03':'憲法記念','05-04':'みどりの日','05-05':'こどもの日','07-07':'七夕','07-20':'海の日','08-11':'山の日','08-15':'お盆','09-20':'敬老の日','09-23':'秋分','10-10':'スポーツ','11-03':'文化の日','11-15':'七五三','11-23':'勤労感謝','12-25':'クリスマス','12-31':'大晦日'};
+const KO_HOLIDAYS = {'01-01':'신정','02-14':'발렌타인','03-01':'삼일절','05-05':'어린이날','05-08':'어버이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
+const API_PRESETS = {
+ openai: { endpoint: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+ deepseek: { endpoint: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+ siliconflow: { endpoint: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
+ moonshot: { endpoint: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
+ openrouter: { endpoint: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
+ ollama: { endpoint: 'http://localhost:11434/v1', model: 'qwen2.5:7b' }
+};
+const DEFAULT_AI_PROMPT = '你是一位精通中、日、韩、英多语言的文艺日历翻译家与诗人。请将用户提供的日历寄语翻译成指定目标语言。要求：优美典雅、诗意温润、简练纯净、富有手作日历的情感与画面感，绝不要任何多余的解释、标点外废话或引言，仅直接输出翻译后的文字。';
+const SEASONAL_QUOTES = {
+ 1: { zh: '新岁启程，愿所有美好如约而至。', ja: '新しい年、穏やかな日々と共にあらんことを。', ko: '새로운 시작, 따스한 햇살처럼 머물기를.', en: 'A fresh beginning, etched in quiet morning light.' },
+ 2: { zh: '风里有了春天的信，等待第一朵花开。', ja: '春の気配、風に揺れる小さな蕾のように。', ko: '봄을 기다리는 바람, 서서히 피어나는 온기.', en: 'Listening for spring in the gentle afternoon breeze.' },
+ 3: { zh: '三月的阳光很暖，适合把日子过得从容。', ja: '陽だまりの中で、ゆっくりと時が流れていく。', ko: '따스한 햇살 아래, 천천히 흘러가는 시간.', en: 'Bathed in tender light, savoring every slow moment.' },
+ 4: { zh: '人间四月天，芳菲与你皆是温柔。', ja: '咲き誇る花々と、かけがえのない笑顔。', ko: '꽃잎 흩날리는 길, 그대와 함께하는 계절.', en: 'Blossoms unfold, carrying the sweetness of laughter.' },
+ 5: { zh: '初夏的微风，吹过满目葱茏的记忆。', ja: '初夏の爽やかな風が、木漏れ日を揺らす。', ko: '싱그러운 초여름 바람, 푸른 추억의 시간.', en: 'Early summer breeze whispered through vibrant greens.' },
+ 6: { zh: '晴朗与雨露之间，写下一整个夏天的序章。', ja: '雨上がりの空に、夏の始まりを告げる光。', ko: '비 갠 뒤 푸른 하늘, 여름의 첫 페이지.', en: 'Golden sunshine and summer rain painting the horizon.' },
+ 7: { zh: '海浪的声音，是夏天最生动的独白。', ja: '波音に耳を傾け、眩しい季節を抱きしめて。', ko: '철썩이는 파도 소리, 가장 눈부신 여름날.', en: 'Waves kissing the shore under a radiant summer sky.' },
+ 8: { zh: '盛夏未央，蝉鸣与黄昏同样深长。', ja: '夕暮れのひぐらし、胸に染み入る夏の余韻。', ko: '노을빛 물드는 저녁, 깊어가는 여름의 여운.', en: 'Summer dusk lingers long with warm comforting hues.' },
+ 9: { zh: '秋风渐起，把思念揉进每一片落叶。', ja: '秋風がそっと吹き抜け、実りの秋を迎える。', ko: '스치는 가을바람, 마음 가득 채워지는 계절.', en: 'Crisp autumn air carrying whispers of golden memories.' },
+ 10: { zh: '十月秋意浓，每一寸光阴都像陈酿。', ja: '紅葉の彩りに包まれて、心穏やかに過ごす日々。', ko: '단풍 곱게 물든 날, 아름답게 익어가는 시간.', en: 'Amber leaves and honeyed warmth filling the golden hours.' },
+ 11: { zh: '初冬渐寒，幸好总有温暖的人与故事。', ja: '冬の足音、温かい温もりに寄り添って。', ko: '차가운 바람 속에, 곁에 머무는 따스한 온기.', en: 'Gentle chill outside, boundless warmth within.' },
+ 12: { zh: '岁末温存，敬这一年每一段珍贵的瞬间。', ja: '一年の終わりに、感謝と温もりを込めて。', ko: '한 해를 돌아보며, 소중했던 모든 순간에 감사를.', en: 'Closing another chapter, holding memories close to heart.' },
+ event: { zh: '从这一天起，岁岁年年皆是风景。', ja: 'あの日から始まった、かけがえのない物語。', ko: '그날부터 시작된, 영원히 간직할 우리 이야기.', en: 'From this day forward, cherished in every heartbeat.' }
+};
+const OPENAI_STORAGE_KEY = 'yearframe_openai_config';
+function getOpenAiConfig() {
+ try {
+  const raw = localStorage.getItem(OPENAI_STORAGE_KEY);
+  if (raw) return JSON.parse(raw);
+ } catch (_) {}
+ return { endpoint: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini', temp: 0.7, prompt: DEFAULT_AI_PROMPT };
+}
+function saveOpenAiConfig(cfg) {
+ try {
+  localStorage.setItem(OPENAI_STORAGE_KEY, JSON.stringify(cfg));
+ } catch (e) {
+  console.warn('Failed to save config to localStorage', e);
+ }
+}
 const COLLAGE_STYLES = {
  clean:{label:'极简拼贴',bg:'#f7f5ef',gap:.028,frame:0,round:.02,shadow:false},
  polaroid:{label:'拍立得',bg:'#f0eee9',gap:.036,frame:.06,round:.012,shadow:true,polaroid:true},
@@ -69,7 +194,7 @@ const ADJUSTMENTS = [
 function newPage(type, month) {
  return {id:type==='month' ? 'm-'+String(month).padStart(2,'0') : uid(),type,month:month||null,photoId:null,photoIds:[],mediaMode:'single',collageCount:4,collageStyle:'clean',template:'minimal',caption:'',textStyle:'modern',overlayOpacity:72,edit:{...EDIT_DEFAULT},...(type==='event'?{title:'我们的纪念日',date:`${state.year}-01-01`,repeat:true,markStyle:'sketch'}: {})};
 }
-let state = {version:VERSION,app:'Yearframe',year:clamp(new Date().getFullYear(),1900,2100),orientation:'portrait',weekStart:1,accent:ACCENTS[0],showLunar:true,showHolidays:true,pages:[],photos:{},photoOrder:[]};
+let state = {version:VERSION,app:'Yearframe',year:clamp(new Date().getFullYear(),1900,2100),orientation:'portrait',weekStart:1,accent:ACCENTS[0],showLunar:true,showHolidays:true,calLang:'zh',showLangSwitch:true,bilingualMonthStyle:'sub',pages:[],photos:{},photoOrder:[]};
 state.pages = Array.from({length:12},(_,i)=>newPage('month',i+1));
 let selected = state.pages[0].id;
 let imageCache = new Map();
@@ -146,10 +271,14 @@ function lunarInfo(year,month,day){
 }
 function dateMeta(year,month,day){
  const key=`${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
- const solarHoliday=SOLAR_HOLIDAYS[key]||'';
- const lunar=state.showLunar||state.showHolidays?lunarInfo(year,month,day):{text:'',holiday:'',monthName:'',dayNum:0,dayName:''};
- const holiday=state.showHolidays?(solarHoliday||lunar.holiday):'';
- return {lunar:state.showLunar?lunar.text:'',holiday,isHoliday:!!holiday};
+ let specificHoliday = '';
+ if (state.calLang === 'ja') specificHoliday = JA_HOLIDAYS[key] || '';
+ else if (state.calLang === 'ko') specificHoliday = KO_HOLIDAYS[key] || '';
+ const solarHoliday = specificHoliday || SOLAR_HOLIDAYS[key] || '';
+ const lunar = (state.showLunar || state.showHolidays) ? lunarInfo(year,month,day) : {text:'',holiday:'',monthName:'',dayNum:0,dayName:''};
+ const holiday = state.showHolidays ? (solarHoliday || (state.calLang === 'zh' ? lunar.holiday : '')) : '';
+ const lunarText = (state.showLunar && state.calLang === 'zh') ? lunar.text : '';
+ return {lunar:lunarText,holiday,isHoliday:!!holiday};
 }
 function sketchCircle(ctx,cx,cy,rx,ry,color,lineWidth,seed=1){
  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.lineCap='round';
@@ -350,12 +479,17 @@ function mediaCanvas(page,w,h,original=false,cache=true){return page.mediaMode==
 function drawCalendar(ctx,page,l,w,h) {
  const style=textStyle(page),s=l.s,{x,y,w:cw,h:ch}=l.cal,full=l.full;
  const ink=full?'#fffef8':'#354038',soft=full?'#e4e7da':'#8e988b',accent=full?'#f0d4b4':state.accent,holidayInk=full?'#ffd8c7':'#c44b3c';
+ const lang=CAL_LANGS[state.calLang]||CAL_LANGS.zh;
  const m=String(page.month).padStart(2,'0');
  textLine(ctx,m,x,y+80*s,cw*.5,99*s,ink,400,'left',style.titleFamily||SERIF);
- textLine(ctx,EN[page.month-1].toUpperCase(),x+cw,y+30*s,cw*.65,24*s,ink,500,'right',style.metaFamily||FONT);
+ let topSub=EN[page.month-1].toUpperCase();
+ if(state.calLang==='ja')topSub=state.bilingualMonthStyle==='none'?lang.months[page.month-1]:`${lang.months[page.month-1]} · ${lang.wafu[page.month-1]}`;
+ else if(state.calLang==='ko')topSub=state.bilingualMonthStyle==='none'?lang.months[page.month-1]:`${lang.months[page.month-1]} · ${EN[page.month-1].toUpperCase()}`;
+ else if(state.bilingualMonthStyle==='none')topSub=lang.months[page.month-1];
+ textLine(ctx,topSub,x+cw,y+30*s,cw*.65,24*s,ink,500,'right',style.metaFamily||FONT);
  textLine(ctx,String(state.year),x+cw,y+65*s,cw*.5,23*s,soft,400,'right',style.metaFamily||SERIF);
  ctx.strokeStyle=full?'#e8eddf66':'#dce1d5';ctx.lineWidth=1*s;ctx.beginPath();ctx.moveTo(x,y+112*s);ctx.lineTo(x+cw,y+112*s);ctx.stroke();
- const days=state.weekStart===1?['一','二','三','四','五','六','日']:['日','一','二','三','四','五','六'];
+ const days=state.weekStart===1?lang.daysMon:lang.daysSun;
  const cellW=cw/7,headY=y+158*s,gridY=y+218*s,rowH=l.portrait?62*s:82*s;
  days.forEach((t,i)=>{const wd=(i+state.weekStart)%7;textLine(ctx,t,x+cellW*(i+.5),headY,cellW,23*s,wd===0||wd===6?accent:soft,400,'center',style.metaFamily||FONT);});
  const events=monthEvents(page.month),eventMap=new Map();
@@ -376,23 +510,24 @@ function drawCalendar(ctx,page,l,w,h) {
 function drawEvent(ctx,page,l) {
  const style=textStyle(page),{x,y,w,h}=l.event,s=l.s,center=l.portrait,tx=center?x+w/2:x,align=center?'center':'left';
  const ink=l.full?'#fffef8':'#354038',soft=l.full?'#e6e9dc':'#8e988b',accent=l.full?'#f0d4b4':state.accent,holidayInk=l.full?'#ffd8c7':'#c44b3c';
+ const lang=CAL_LANGS[state.calLang]||CAL_LANGS.zh;
  const d=eventOccurrence(page);
- textLine(ctx,'A DAY TO REMEMBER',tx,y,w,19*s,accent,500,align,style.metaFamily||FONT);
- textLine(ctx,page.title||'我们的纪念日',tx,y+82*s,w,53*s,ink,style.titleWeight||500,align,style.titleFamily||FONT);
+ textLine(ctx,lang.eventKicker||'A DAY TO REMEMBER',tx,y,w,19*s,accent,500,align,style.metaFamily||FONT);
+ textLine(ctx,page.title||lang.defaultEventTitle,tx,y+82*s,w,53*s,ink,style.titleWeight||500,align,style.titleFamily||FONT);
  if(d){
   const mmdd=`${String(d.month).padStart(2,'0')} . ${String(d.day).padStart(2,'0')}`;
   textLine(ctx,mmdd,tx,y+206*s,w,105*s,ink,400,align,style.titleFamily||SERIF);
   if(page.markStyle==='sketch'){const cx=center?tx:tx+95*s;sketchCircle(ctx,cx,y+182*s,88*s,58*s,holidayInk,2.8*s,d.day+d.month*10);}
-  const weekday=d.exists&&!d.futureOrigin?['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][new Date(Date.UTC(d.year,d.month-1,d.day)).getUTCDay()]:'';
+  const weekday=d.exists&&!d.futureOrigin?lang.weekdays[new Date(Date.UTC(d.year,d.month-1,d.day)).getUTCDay()]:'';
   const meta=d.exists?dateMeta(d.year,d.month,d.day):{lunar:'',holiday:''};
   textLine(ctx,`${d.year}  /  ${weekday||'SPECIAL MEMORY'}`,tx,y+260*s,w,24*s,soft,400,align,style.metaFamily||FONT);
   const lunarNote=[meta.holiday,meta.lunar].filter(Boolean).join(' · ');
   if(lunarNote)textLine(ctx,lunarNote,tx,y+296*s,w,21*s,meta.holiday?holidayInk:accent,400,align,style.metaFamily||FONT);
   let note='';
-  if(d.futureOrigin)note='所选日历年份早于最初纪念日期';
-  else if(!d.exists)note='本年无 2 月 29 日 · 保留纪念，不标入月历';
-  else if(page.repeat && d.year>d.originYear)note=`${d.originYear} — ${d.year}  ·  ${d.year-d.originYear} 周年`;
-  else note=page.repeat?'从这一天起，值得每年纪念。':'为这一天，单独留下一页。';
+  if(d.futureOrigin)note=lang.futureNote;
+  else if(!d.exists)note=lang.leapNote;
+  else if(page.repeat && d.year>d.originYear)note=lang.anniversary(d);
+  else note=page.repeat?lang.repeatNote:lang.singleNote;
   textLine(ctx,note,tx,y+338*s,w,22*s,accent,400,align,style.metaFamily||FONT);
  }
  ctx.strokeStyle=l.full?'#e4e8dc55':'#dce1d5';ctx.lineWidth=s;ctx.beginPath();
@@ -419,7 +554,7 @@ function renderPage(page,canvas,{guides=false,original=false,cache=true}={}) {
  if(page.type==='month')drawCalendar(ctx,page,l,w,h);else drawEvent(ctx,page,l);
  if(page.caption){
   const cc=l.full?'#e0e7d8':l.postcard?'#846e55':'#9aa18e',align=l.portrait?'center':'left',tx=l.portrait?w/2:l.caption.x;
-  wrappedText(ctx,page.caption,tx,l.caption.y,l.caption.w,21*s,cc,2,align,1.55,style.captionFamily||FONT,400);
+  wrappedText(ctx,page.caption,tx,l.caption.y,l.caption.w,21*s,cc,page.caption.includes('\n')?3:2,align,1.55,style.captionFamily||FONT,style.captionWeight||400);
  }
  if(guides){
   ctx.save();const r=l.photo;
@@ -456,7 +591,9 @@ function updateCurrentThumb(){const p=current();drawThumb(p);}
 function pageButton(page){
  const b=document.createElement('button');b.className='page-card'+(page.id===selected?' active':'');b.dataset.page=page.id;b.setAttribute('aria-label',page.type==='month'?`${state.year}年${page.month}月`:page.title);
  b.setAttribute('aria-pressed',String(page.id===selected));const wrap=document.createElement('div');wrap.className='thumb-wrap';const c=makeCanvas(88,132);wrap.append(c);b.append(wrap);thumbCanvases.set(page.id,c);
- const label=document.createElement('div');label.className='card-label';const t=document.createElement('span');t.textContent=page.type==='month'?String(page.month).padStart(2,'0')+'  '+MONTHS[page.month-1]:page.title;label.append(t);
+ const label=document.createElement('div');label.className='card-label';const t=document.createElement('span');
+ const lang=CAL_LANGS[state.calLang]||CAL_LANGS.zh;
+ t.textContent=page.type==='month'?String(page.month).padStart(2,'0')+'  '+(lang.wafu?lang.months[page.month-1]+'·'+lang.wafu[page.month-1]:lang.months[page.month-1]):page.title;label.append(t);
  if(page.type==='month'){const dot=document.createElement('i');dot.className=pageHasPhoto(page)?'filled':'';label.append(dot);}else{const sub=document.createElement('small');sub.textContent=page.date.slice(5).replace('-',' / ');label.append(sub);}
  b.append(label);b.onclick=()=>selectPage(page.id);return b;
 }
@@ -501,13 +638,32 @@ function formatEdit(key,value){if(key==='zoom')return Math.round(value*100)+'%';
 function syncControls(){
  const p=current();$('yearInput').value=state.year;$('weekStart').value=state.weekStart;$('showLunar').checked=!!state.showLunar;$('showHolidays').checked=!!state.showHolidays;
  document.querySelectorAll('[data-orientation]').forEach(b=>b.classList.toggle('active',b.dataset.orientation===state.orientation));
- $('pageKicker').textContent=p.type==='month'?'MONTHLY CALENDAR':'SPECIAL MEMORY';
- $('currentTitle').replaceChildren();if(p.type==='month'){$('currentTitle').append(document.createTextNode(MONTHS[p.month-1]));const s=document.createElement('span');s.textContent='/ '+EN[p.month-1];$('currentTitle').append(s);}else $('currentTitle').textContent=p.title;
+ const lang=CAL_LANGS[state.calLang]||CAL_LANGS.zh;
+ $('pageKicker').textContent=p.type==='month'?lang.kicker:lang.eventKicker;
+ $('currentTitle').replaceChildren();
+ if(p.type==='month'){
+  const mTitle=lang.wafu?`${lang.months[p.month-1]} ${lang.wafu[p.month-1]}`:lang.months[p.month-1];
+  $('currentTitle').append(document.createTextNode(mTitle));
+  const s=document.createElement('span');s.textContent='/ '+EN[p.month-1];$('currentTitle').append(s);
+ }else $('currentTitle').textContent=p.title;
  $('pagePosition').textContent=String(state.pages.findIndex(x=>x.id===p.id)+1).padStart(2,'0')+' / '+state.pages.length;
  document.querySelectorAll('[data-edit]').forEach(el=>{el.value=p.edit[el.dataset.edit];const out=$(el.id+'Value');if(out)out.textContent=formatEdit(el.dataset.edit,p.edit[el.dataset.edit]);});
  document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===p.edit.preset));
  document.querySelectorAll('[data-template]').forEach(b=>b.classList.toggle('active',b.dataset.template===p.template));
  document.querySelectorAll('[data-accent]').forEach(b=>b.classList.toggle('active',b.dataset.accent===state.accent));
+
+ document.querySelectorAll('[data-cal-lang]').forEach(b=>{
+  const active=b.dataset.calLang===(state.calLang||'zh');b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+ });
+ if($('calLang'))$('calLang').value=state.calLang||'zh';
+ if($('showLangSwitch'))$('showLangSwitch').checked=state.showLangSwitch!==false;
+ if($('editorLangSwitch'))$('editorLangSwitch').classList.toggle('hidden',state.showLangSwitch===false);
+ if($('calLangSettingsRow'))$('calLangSettingsRow').classList.toggle('hidden',state.showLangSwitch===false);
+ if($('bilingualMonthStyle'))$('bilingualMonthStyle').value=state.bilingualMonthStyle||'sub';
+ document.querySelectorAll('[data-text-style]').forEach(chip=>{
+  const active=chip.dataset.textStyle===(p.textStyle||'modern');chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));
+ });
+
  $('caption').value=p.caption;$('textStyle').value=p.textStyle||'modern';$('overlayOpacity').value=p.overlayOpacity??72;$('overlayOpacityValue').textContent=Math.round(p.overlayOpacity??72)+'%';$('eventFields').classList.toggle('hidden',p.type!=='event');$('mediaMode').value=p.mediaMode||'single';$('collageSettings').classList.toggle('hidden',(p.mediaMode||'single')!=='collage');$('collageCount').value=String(Math.max(2,Math.min(9,p.collageCount||4)));$('collageStyle').value=p.collageStyle||'clean';
  if(p.type==='event'){$('eventTitle').value=p.title;$('eventDate').value=p.date;$('eventRepeat').checked=p.repeat;$('eventMarkStyle').value=p.markStyle||'sketch';const o=eventOccurrence(p);$('eventDateNote').textContent=o?(o.futureOrigin?'此年份早于最初日期，不会标入月历。':!o.exists?'此年没有 2 月 29 日；不会自动改到 2 月 28 日或 3 月 1 日。':!p.repeat&&o.year!==state.year?'该页保留实际日期，不标入当前年份月历。':`此页显示 ${o.year} 年 ${o.month} 月 ${o.day} 日。`):'';}
  const ids=pagePhotoIds(p),photo=state.photos[primaryPhotoId(p)];$('photoLabel').textContent=p.mediaMode==='collage'?(ids.length?`拼图 ${ids.length} / ${p.collageCount||4}`:'为这一页添加拼图照片'):(photo?photo.name:'为这一页添加照片');$('photoInfo').textContent=p.mediaMode==='collage'?(ids.length?'点击选择，可一次替换当前拼图所需照片':'点击选择多张照片，自动组成拼图'):(photo?`${photo.width} × ${photo.height} px · 点击替换`:'点击选择，或拖入照片');$('choosePhoto').classList.toggle('has-photo',!!ids.length);$('fillCollage').disabled=!state.photoOrder.length;$('fillCollage').textContent=`按导入顺序填充拼图（最多 ${p.collageCount||4} 张）`;['rotateLeft','rotateRight','flipPhoto','centerPhoto','zoom','straighten'].forEach(id=>$(id).disabled=p.mediaMode==='collage'); 
@@ -573,6 +729,246 @@ function batchAssignByImportOrder(){
 }
 function pointOnCanvas(e){const r=$('preview').getBoundingClientRect();return {x:(e.clientX-r.left)*$('preview').width/r.width,y:(e.clientY-r.top)*$('preview').height/r.height};}
 function hitPhoto(pt){const l=layout(current(),$('preview').width,$('preview').height).photo;return pt.x>=l.x&&pt.x<=l.x+l.w&&pt.y>=l.y&&pt.y<=l.y+l.h;}
+let currentTargetLang = 'ja';
+let translateBusy = false;
+
+function setTranslateStatus(msg, type = '') {
+ const el = $('translateStatus');
+ if (!el) return;
+ if (!msg) {
+  el.classList.add('hidden');
+  el.textContent = '';
+  el.className = 'translate-status hidden';
+  return;
+ }
+ el.classList.remove('hidden');
+ el.textContent = msg;
+ el.className = 'translate-status ' + type;
+}
+
+function cleanAiOutput(text) {
+ if (!text) return '';
+ let s = String(text).trim();
+ s = s.replace(/^```[a-zA-Z]*\n?([\s\S]*?)\n?```$/g, '$1').trim();
+ s = s.replace(/^["'「『](.*)["'」』]$/s, '$1').trim();
+ s = s.replace(/^(翻译|译文|日文|日语|中文|韩文|韩语|英文|英语|Translation|Result)\s*[:：]\s*/i, '').trim();
+ return s;
+}
+
+async function requestOpenAiChat(messages, cfg) {
+ let endpoint = (cfg.endpoint || 'https://api.openai.com/v1').trim();
+ endpoint = endpoint.replace(/\/+$/, '');
+ if (!endpoint.endsWith('/chat/completions')) {
+  endpoint += '/chat/completions';
+ }
+ const headers = { 'Content-Type': 'application/json' };
+ if (cfg.key) {
+  headers['Authorization'] = `Bearer ${cfg.key.trim()}`;
+ }
+ const payload = {
+  model: cfg.model || 'gpt-4o-mini',
+  messages,
+  temperature: typeof cfg.temp === 'number' ? cfg.temp : 0.7
+ };
+ const res = await fetch(endpoint, {
+  method: 'POST',
+  headers,
+  body: JSON.stringify(payload)
+ });
+ if (!res.ok) {
+  let errDetail = `${res.status} ${res.statusText}`;
+  try {
+   const errJson = await res.json();
+   if (errJson && errJson.error && errJson.error.message) {
+    errDetail += `: ${errJson.error.message}`;
+   }
+  } catch (_) {}
+  throw new Error(errDetail);
+ }
+ const data = await res.json();
+ const choice = data.choices && data.choices[0];
+ const content = choice && choice.message && choice.message.content;
+ if (!content) throw new Error('API 返回内容为空');
+ return cleanAiOutput(content);
+}
+
+const TARGET_LANG_NAMES = {
+ zh: '简体中文 (自然、优美的相册文字)',
+ ja: '日本語 (美しく情緒豊かな和文カレンダーの言葉)',
+ ko: '한국어 (따뜻하고 감성적인 달력 포토 캘린더 문구)',
+ en: 'English (poetic, warm, aesthetic photo calendar caption)'
+};
+
+async function translateCaptionText(text, targetLang) {
+ const cfg = getOpenAiConfig();
+ if (!cfg.key && !cfg.endpoint.includes('localhost') && !cfg.endpoint.includes('127.0.0.1')) {
+  openOpenaiModal();
+  throw new Error('请先在设置中填写 API Key (密钥)');
+ }
+ const targetDesc = TARGET_LANG_NAMES[targetLang] || targetLang;
+ const sysPrompt = cfg.prompt || DEFAULT_AI_PROMPT;
+ const messages = [
+  { role: 'system', content: sysPrompt },
+  { role: 'user', content: `请将以下日历短句翻译或转译为 ${targetDesc}。只需输出翻译结果：\n\n${text}` }
+ ];
+ return await requestOpenAiChat(messages, cfg);
+}
+
+async function doTranslateCurrent() {
+ if (translateBusy) return;
+ const p = current();
+ const source = (p.caption || '').trim();
+ if (!source) {
+  setRandomInspiration(currentTargetLang);
+  toast('当前页无寄语，已自动填入应季灵感文案');
+  return;
+ }
+ translateBusy = true;
+ setTranslateStatus('正在翻译当前页寄语…', 'loading');
+ try {
+  const translated = await translateCaptionText(source, currentTargetLang);
+  const mode = $('translateMode') ? $('translateMode').value : 'replace';
+  change(() => {
+   if (mode === 'bilingual') {
+    const firstLine = source.split('\n')[0].slice(0, 44);
+    p.caption = `${firstLine}\n${translated}`.slice(0, 90);
+   } else {
+    p.caption = translated.slice(0, 90);
+   }
+  }, { full: true });
+  setTranslateStatus('✅ 翻译完成并已应用到当前页', 'success');
+  toast('寄语翻译完成');
+ } catch (e) {
+  console.error('Translation failed:', e);
+  setTranslateStatus(`❌ 翻译失败：${e.message}`, 'error');
+ } finally {
+  translateBusy = false;
+ }
+}
+
+async function doBatchTranslate() {
+ if (translateBusy) return;
+ const pagesWithCaptions = state.pages.filter(p => (p.caption || '').trim().length > 0);
+ if (!pagesWithCaptions.length) {
+  toast('全册尚无寄语，可使用“🎲 灵感寄语”快速生成');
+  return;
+ }
+ if (!confirm(`将对全册 ${pagesWithCaptions.length} 个已有寄语的页面执行翻译。是否继续？`)) return;
+ translateBusy = true;
+ const mode = $('translateMode') ? $('translateMode').value : 'replace';
+ let successCount = 0;
+ checkpoint();
+ try {
+  for (let i = 0; i < pagesWithCaptions.length; i++) {
+   const p = pagesWithCaptions[i];
+   setTranslateStatus(`正在全册翻译 ${i + 1} / ${pagesWithCaptions.length}…`, 'loading');
+   await nextFrame();
+   try {
+    const source = p.caption.trim();
+    const translated = await translateCaptionText(source, currentTargetLang);
+    if (mode === 'bilingual') {
+     const firstLine = source.split('\n')[0].slice(0, 44);
+     p.caption = `${firstLine}\n${translated}`.slice(0, 90);
+    } else {
+     p.caption = translated.slice(0, 90);
+    }
+    successCount++;
+   } catch (err) {
+    console.warn(`Page ${p.id} translation error:`, err);
+   }
+  }
+  invalidate();
+  syncControls();
+  requestPreview();
+  scheduleSave();
+  setTranslateStatus(`✅ 全册翻译完成，共更新 ${successCount} 页`, 'success');
+  toast(`全册翻译完成，成功 ${successCount} 页`);
+ } catch (e) {
+  setTranslateStatus(`❌ 批处理中断：${e.message}`, 'error');
+ } finally {
+  translateBusy = false;
+ }
+}
+
+function setRandomInspiration(lang) {
+ const p = current();
+ const l = lang || currentTargetLang || state.calLang || 'zh';
+ let quote = '';
+ if (p.type === 'month' && SEASONAL_QUOTES[p.month]) {
+  quote = SEASONAL_QUOTES[p.month][l] || SEASONAL_QUOTES[p.month].zh;
+ } else if (SEASONAL_QUOTES.event) {
+  quote = SEASONAL_QUOTES.event[l] || SEASONAL_QUOTES.event.zh;
+ }
+ if (quote) {
+  change(() => {
+   p.caption = quote.slice(0, 90);
+  }, { full: true });
+  setTranslateStatus(`已填充 ${l.toUpperCase()} 灵感寄语`, 'success');
+ }
+}
+
+function openOpenaiModal() {
+ const cfg = getOpenAiConfig();
+ if ($('apiEndpoint')) $('apiEndpoint').value = cfg.endpoint || 'https://api.openai.com/v1';
+ if ($('apiKey')) $('apiKey').value = cfg.key || '';
+ if ($('apiModel')) $('apiModel').value = cfg.model || 'gpt-4o-mini';
+ if ($('apiTemp')) $('apiTemp').value = cfg.temp !== undefined ? cfg.temp : 0.7;
+ if ($('apiPrompt')) $('apiPrompt').value = cfg.prompt || DEFAULT_AI_PROMPT;
+ if ($('apiTestResult')) {
+  $('apiTestResult').textContent = '';
+  $('apiTestResult').className = 'api-test-result';
+ }
+ if ($('openaiDialog')) $('openaiDialog').showModal();
+}
+
+function saveOpenaiFromModal() {
+ const endpoint = ($('apiEndpoint') ? $('apiEndpoint').value : '').trim();
+ const key = ($('apiKey') ? $('apiKey').value : '').trim();
+ const model = ($('apiModel') ? $('apiModel').value : '').trim() || 'gpt-4o-mini';
+ const temp = clamp($('apiTemp') ? Number($('apiTemp').value) : 0.7, 0, 2);
+ const prompt = ($('apiPrompt') ? $('apiPrompt').value : '').trim() || DEFAULT_AI_PROMPT;
+
+ saveOpenAiConfig({ endpoint, key, model, temp, prompt });
+ if ($('openaiDialog')) $('openaiDialog').close();
+ toast('AI 接口配置已保存至本机');
+}
+
+async function testOpenAiConnection() {
+ const resSpan = $('apiTestResult');
+ if (resSpan) {
+  resSpan.textContent = '正在测试连接…';
+  resSpan.className = 'api-test-result testing';
+ }
+ const testCfg = {
+  endpoint: ($('apiEndpoint') ? $('apiEndpoint').value : '').trim(),
+  key: ($('apiKey') ? $('apiKey').value : '').trim(),
+  model: ($('apiModel') ? $('apiModel').value : '').trim() || 'gpt-4o-mini',
+  temp: 0.5,
+  prompt: 'You are a test assistant.'
+ };
+ try {
+  const reply = await requestOpenAiChat([
+   { role: 'user', content: 'Say "OK"' }
+  ], testCfg);
+  if (resSpan) {
+   resSpan.textContent = `✅ 连通成功！模型响应: ${reply.slice(0, 30)}`;
+   resSpan.className = 'api-test-result success';
+  }
+ } catch (err) {
+  if (resSpan) {
+   resSpan.textContent = `❌ 连接失败: ${err.message}`;
+   resSpan.className = 'api-test-result error';
+  }
+ }
+}
+
+function applyApiPreset(presetKey) {
+ if (!API_PRESETS[presetKey]) return;
+ const p = API_PRESETS[presetKey];
+ if ($('apiEndpoint')) $('apiEndpoint').value = p.endpoint;
+ if ($('apiModel')) $('apiModel').value = p.model;
+}
+
 function bindUI(){
  $('yearInput').onchange=e=>setYear(e.target.value);$('prevYear').onclick=()=>setYear(state.year-1);$('nextYear').onclick=()=>setYear(state.year+1);
  document.querySelectorAll('[data-orientation]').forEach(b=>b.onclick=()=>{if(b.dataset.orientation===state.orientation)return;change(()=>{state.orientation=b.dataset.orientation;state.pages.forEach(p=>Object.assign(p.edit,{panX:0,panY:0}));},{full:true});toast('已切换全册方向，请检查不同相框比例下的构图');});
@@ -598,6 +994,35 @@ function bindUI(){
  });
  $('applyStyleAll').onclick=()=>{change(()=>{const {preset,strength}=current().edit;state.pages.forEach(p=>Object.assign(p.edit,{preset,strength}));});toast('已应用全册；各页构图和手动调色保持不变');};
  $('textStyle').onchange=e=>change(()=>current().textStyle=e.target.value,{full:true});
+ document.querySelectorAll('[data-text-style]').forEach(chip=>{
+  chip.onclick=()=>change(()=>{current().textStyle=chip.dataset.textStyle;},{full:true});
+ });
+ document.querySelectorAll('[data-cal-lang]').forEach(btn=>{
+  btn.onclick=()=>change(()=>{state.calLang=btn.dataset.calLang;},{full:true});
+ });
+ if($('calLang'))$('calLang').onchange=e=>change(()=>{state.calLang=e.target.value;},{full:true});
+ if($('showLangSwitch'))$('showLangSwitch').onchange=e=>change(()=>{state.showLangSwitch=e.target.checked;},{full:true});
+ if($('bilingualMonthStyle'))$('bilingualMonthStyle').onchange=e=>change(()=>{state.bilingualMonthStyle=e.target.value;},{full:true});
+ if($('translateToggleBtn'))$('translateToggleBtn').onclick=()=>{if($('aiTranslateBox'))$('aiTranslateBox').classList.toggle('open');};
+ document.querySelectorAll('[data-target-lang]').forEach(chip=>{
+  chip.onclick=()=>{
+   currentTargetLang=chip.dataset.targetLang;
+   document.querySelectorAll('[data-target-lang]').forEach(c=>c.classList.toggle('active',c.dataset.targetLang===currentTargetLang));
+  };
+ });
+ if($('doTranslateBtn'))$('doTranslateBtn').onclick=doTranslateCurrent;
+ if($('doBatchTranslateBtn'))$('doBatchTranslateBtn').onclick=doBatchTranslate;
+ if($('randomInspirationBtn'))$('randomInspirationBtn').onclick=()=>setRandomInspiration();
+ if($('openAiSettingsBtn'))$('openAiSettingsBtn').onclick=openOpenaiModal;
+ if($('aiConfigHeaderBtn'))$('aiConfigHeaderBtn').onclick=openOpenaiModal;
+ if($('closeOpenaiDialog'))$('closeOpenaiDialog').onclick=()=>$('openaiDialog').close();
+ if($('cancelOpenaiBtn'))$('cancelOpenaiBtn').onclick=()=>$('openaiDialog').close();
+ if($('saveOpenaiBtn'))$('saveOpenaiBtn').onclick=saveOpenaiFromModal;
+ if($('testApiBtn'))$('testApiBtn').onclick=testOpenAiConnection;
+ if($('apiPresetSelect'))$('apiPresetSelect').onchange=e=>applyApiPreset(e.target.value);
+ if($('toggleKeyVisibility'))$('toggleKeyVisibility').onclick=()=>{
+  const input=$('apiKey');if(input)input.type=input.type==='password'?'text':'password';
+ };
  let opacityActive=false;
  $('overlayOpacity').oninput=e=>{if(exportBusy||importing)return;if(!opacityActive){checkpoint();opacityActive=true;}current().overlayOpacity=clamp(e.target.value,0,100);$('overlayOpacityValue').textContent=current().overlayOpacity+'%';requestPreview();};
  $('overlayOpacity').onchange=()=>{opacityActive=false;scheduleSave();scheduleThumbs();};
@@ -614,7 +1039,7 @@ function bindUI(){
  $('weekStart').onchange=e=>change(()=>state.weekStart=Number(e.target.value),{full:true});
  $('showLunar').onchange=e=>change(()=>state.showLunar=e.target.checked,{full:true});
  $('showHolidays').onchange=e=>change(()=>state.showHolidays=e.target.checked,{full:true});
- $('newProject').onclick=()=>{if(importing||exportBusy)return;if(!confirm('新建项目会替换当前工作区及本机自动保存。请先保存当前项目文件；确定继续吗？'))return;const year=state.year;state={version:VERSION,app:'Yearframe',year,orientation:'portrait',weekStart:1,accent:ACCENTS[0],showLunar:true,showHolidays:true,pages:[],photos:{},photoOrder:[]};state.pages=Array.from({length:12},(_,i)=>newPage('month',i+1));selected=state.pages[0].id;imageCache.clear();undoStack=[];redoStack=[];lastPresetPhoto='';invalidate();syncAll();scheduleSave();toast('已新建空白相册日历');};
+ $('newProject').onclick=()=>{if(importing||exportBusy)return;if(!confirm('新建项目会替换当前工作区及本机自动保存。请先保存当前项目文件；确定继续吗？'))return;const year=state.year;state={version:VERSION,app:'Yearframe',year,orientation:'portrait',weekStart:1,accent:ACCENTS[0],showLunar:true,showHolidays:true,calLang:'zh',showLangSwitch:true,bilingualMonthStyle:'sub',pages:[],photos:{},photoOrder:[]};state.pages=Array.from({length:12},(_,i)=>newPage('month',i+1));selected=state.pages[0].id;imageCache.clear();undoStack=[];redoStack=[];lastPresetPhoto='';invalidate();syncAll();scheduleSave();toast('已新建空白相册日历');};
  $('helpBtn').onclick=()=>$('helpDialog').showModal();$('saveProject').onclick=saveProjectFile;$('openProject').onclick=()=>{$('projectInput').value='';$('projectInput').click();};$('projectInput').onchange=e=>{if(e.target.files[0])openProjectFile(e.target.files[0]);};
  $('exportBtn').onclick=()=>{if(importing){toast('照片尚在读取，请读取完成后导出');return;}compare=false;syncControls();requestPreview();updateExportDialog();$('exportStatus').textContent='';$('exportProgress').classList.add('hidden');$('exportDialog').showModal();};
  ['exportScope','exportFormat','exportPpi','allowEmpty'].forEach(id=>$(id).onchange=updateExportDialog);
@@ -640,7 +1065,7 @@ function cleanEdit(edit={}){edit=edit&&typeof edit==='object'?edit:{};const e={.
 async function validateProject(raw){
  if(!raw||![1,2,3,4,5].includes(raw.version)||raw.app!=='Yearframe'||!Array.isArray(raw.pages)||raw.pages.length<12||raw.pages.length>72||!raw.photos||typeof raw.photos!=='object'||Array.isArray(raw.photos))throw new Error('不是支持的岁映项目文件');
  if(!Number.isInteger(raw.year)||raw.year<1900||raw.year>2100)throw new Error('项目年份无效');
- const result={version:VERSION,app:'Yearframe',year:raw.year,orientation:raw.orientation==='landscape'?'landscape':'portrait',weekStart:raw.weekStart===0?0:1,accent:ACCENTS.includes(raw.accent)?raw.accent:ACCENTS[0],showLunar:raw.showLunar!==false,showHolidays:raw.showHolidays!==false,pages:[],photos:{},photoOrder:[]};
+ const result={version:VERSION,app:'Yearframe',year:raw.year,orientation:raw.orientation==='landscape'?'landscape':'portrait',weekStart:raw.weekStart===0?0:1,accent:ACCENTS.includes(raw.accent)?raw.accent:ACCENTS[0],showLunar:raw.showLunar!==false,showHolidays:raw.showHolidays!==false,calLang:['zh','ja','ko','en'].includes(raw.calLang)?raw.calLang:'zh',showLangSwitch:raw.showLangSwitch!==false,bilingualMonthStyle:['sub','none'].includes(raw.bilingualMonthStyle)?raw.bilingualMonthStyle:'sub',pages:[],photos:{},photoOrder:[]};
  const seen=new Set(),months=new Set(),loaded=new Map();let total=0;
  for(const p of raw.pages){
   if(!p||!['month','event'].includes(p.type)||typeof p.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(p.id)||seen.has(p.id))throw new Error('页面标识或类型无效');seen.add(p.id);
@@ -718,7 +1143,7 @@ async function performExport(){
  try{
   await document.fonts.ready;const entries=[],d=dimensions(ppi),manifest=[];
   for(let i=0;i<pages.length;i++){
-   if(cancelExportRequested)throw new Error('已取消导出');const p=pages[i];$('exportStatus').textContent=`正在生成 ${i+1} / ${pages.length}：${p.type==='month'?MONTHS[p.month-1]:p.title}`;await nextFrame();
+   if(cancelExportRequested)throw new Error('已取消导出');const p=pages[i];$('exportStatus').textContent=`正在生成 ${i+1} / ${pages.length}：${p.type==='month'?(CAL_LANGS[state.calLang]||CAL_LANGS.zh).months[p.month-1]:p.title}`;await nextFrame();
    const canvas=makeCanvas(d.w,d.h);renderPage(p,canvas,{guides:false,cache:false});const blob=await imageBlob(canvas,format,ppi);canvas.width=1;canvas.height=1;
    const name=filename(p,state.pages.findIndex(x=>x.id===p.id),format);entries.push({name,data:blob});manifest.push({file:name,type:p.type,month:p.month,title:p.title||null,date:p.type==='event'?eventOccurrence(p):null,width:d.w,height:d.h,ppi,photoEffectivePpi:qualityPpi(p),hasPhoto:pageHasPhoto(p),mediaMode:p.mediaMode,collageCount:p.collageCount,collageStyle:p.collageStyle,template:p.template,textStyle:p.textStyle,overlayOpacity:p.overlayOpacity,preset:p.edit.preset});$('exportProgress').value=(i+1)/pages.length*90;
   }
@@ -726,7 +1151,7 @@ async function performExport(){
   if($('exportScope').value==='current')downloadBlob(entries[0].data,entries[0].name);
   else{
    entries.push({name:'打印说明.txt',data:`岁映 Yearframe — ${state.year} 相册日历\n\n本册共 ${pages.length} 张独立照片：${pages.filter(p=>p.type==='month').length} 个月历 + ${pages.filter(p=>p.type==='event').length} 张纪念日。部分页面可使用单图或最多 9 张的拼图版式。\n每张 ${d.w}×${d.h} 像素，${ppi} PPI，${state.orientation==='portrait'?'4×6':'6×4'} 英寸。\n图像使用浏览器 sRGB 画布渲染。JPEG 包含 JFIF 密度；PNG 包含 pHYs 与 sRGB 标记。\n辅助网格、安全线均不包含在输出中。\n\n请使用 4×6 英寸（101.6×152.4 mm）相纸，选择正确纸张类型、方向和缩放。无边距驱动可能略微裁切边缘。\n安全线距成品边缘 3 mm；它不是额外出血，也不保证所有驱动都不裁切。\n请先试印一张；不要把 300 PPI 与打印机墨滴 DPI 混淆。低清原图放大不能增加细节。\n风格是独立近似调色，含徕卡/富士/哈苏取向参考，非官方预设。\n如已开启，可在图片中导出农历、小型节假日标注与红圈手写风特殊日期。节假日为常见公历/农历节日提示，不包含国务院调休排班。\n原始照片与参数不在本 ZIP 内，请另行保存项目文件。\n`});
-   entries.push({name:'导出清单.json',data:JSON.stringify({app:'Yearframe',version:VERSION,year:state.year,orientation:state.orientation,showLunar:state.showLunar,showHolidays:state.showHolidays,ppi,pages:manifest},null,2)});
+   entries.push({name:'导出清单.json',data:JSON.stringify({app:'Yearframe',version:VERSION,year:state.year,orientation:state.orientation,calLang:state.calLang,showLunar:state.showLunar,showHolidays:state.showHolidays,ppi,pages:manifest},null,2)});
    const zip=await zipStore(entries);if(cancelExportRequested)throw new Error('已取消导出');downloadBlob(zip,`岁映_${state.year}_${pages.length}页_6寸_${ppi}PPI.zip`);
   }
   $('exportProgress').value=100;$('exportStatus').textContent='导出文件已生成。';toast('导出完成，图片中不含辅助线');
