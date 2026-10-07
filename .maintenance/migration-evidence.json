@@ -1,0 +1,8 @@
+{
+  "base": "9e439d463069a0bc676bfd01c48d5d8dc00666c1",
+  "vendorPrefixBytes": 1351902,
+  "vendorPrefixSHA256": "5045f93c4f38354ad12c8aadada5f1c1ca9830b4f04fbba0f192b42782a88869",
+  "tonePresetsUnchanged": 21,
+  "canonicalPresetAliases": 10,
+  "collageAliases": 1
+}

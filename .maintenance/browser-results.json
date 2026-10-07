@@ -1,0 +1,11 @@
+{
+  "passed": [
+    "Desktop starts with 21 neutral presets; language, optional API and HEIC interfaces retained",
+    "All v1-v5 imports migrate 10 preset aliases and collage alias without losing photos or settings",
+    "Saved project uses neutral IDs and keeps synthetic photo bytes",
+    "Current collage exports a 1200x1800 PNG with 300 PPI density",
+    "13-page ZIP preserves calendar plus anniversary and neutral print notes/manifest",
+    "Mobile neutral category counts 8/12/21; portrait and landscape screenshots refreshed"
+  ],
+  "total": 6
+}

@@ -68,7 +68,7 @@ try:
     backup=OUT/'neutral-project.json';event.value.save_as(backup)
     saved=json.loads(backup.read_text());assert saved['pages'][0]['edit']['preset']=='rich-classic'
     assert saved['pages'][0]['collageStyle']=='instant-frame'
-    assert not any(p['edit']['preset'] in ALIASES for p in saved['pages'])
+    assert not any(p['edit']['preset'] in ALIASES for p in saved['pages']), [p['edit']['preset'] for p in saved['pages']]
     record('Saved project uses neutral IDs and keeps synthetic photo bytes')
     page.locator('#exportBtn').click();page.locator('#exportScope').select_option('current');page.locator('#exportFormat').select_option('png');page.locator('#exportPpi').select_option('300')
     with page.expect_download(timeout=90000) as event:page.locator('#startExport').click()
@@ -106,11 +106,10 @@ try:
     mp.set_viewport_size({'width':844,'height':390});mp.wait_for_timeout(250)
     mp.screenshot(path=str(PREVIEW/'mobile-landscape.png'))
     record('Mobile neutral category counts 8/12/21; portrait and landscape screenshots refreshed')
+    images=['data:image/png;base64,'+base64.b64encode((PREVIEW/name).read_bytes()).decode() for name in ['desktop.png','mobile-styles.png']]
+    composite=dp.evaluate('''async sources=>{const images=await Promise.all(sources.map(src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;})));const c=document.createElement('canvas');c.width=images[0].width+images[1].width;c.height=Math.max(...images.map(i=>i.height));const x=c.getContext('2d');x.fillStyle='#FAF7F2';x.fillRect(0,0,c.width,c.height);x.drawImage(images[0],0,0);x.drawImage(images[1],images[0].width,0);return c.toDataURL('image/png').split(',')[1];}''',images)
+    (PREVIEW/'comparison.png').write_bytes(base64.b64decode(composite))
     mobile.close();desk.close();browser.close()
- finally:
-    pass
-except BaseException:
-    raise
 finally:
     server.shutdown()
 Path(OUT/'preset-naming-results.json').write_text(json.dumps({'passed':results,'total':len(results)},ensure_ascii=False,indent=2)+'\n')

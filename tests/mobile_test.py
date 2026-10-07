@@ -71,7 +71,7 @@ with sync_playwright() as p:
  assert page.evaluate('Yearframe.pagePhotoIds(Yearframe.getCurrent()).length')==9
  for count in range(2,10):
   page.locator('#collageCount').select_option(str(count))
-  for style in ['clean','polaroid','scrapbook','editorial','film','pastel']:
+  for style in ['clean','instant-frame','scrapbook','editorial','film','pastel']:
    page.locator('#collageStyle').select_option(style)
    data=page.evaluate('''()=>{const c=Yearframe.renderForTest(Yearframe.getCurrent(),240,360);return c.toDataURL().length}''')
    assert data>1000,(count,style)

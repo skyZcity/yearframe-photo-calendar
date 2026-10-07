@@ -1,0 +1,207 @@
+{
+  "original": {
+    "sat": 1,
+    "con": 1,
+    "lift": 0,
+    "warm": 0,
+    "tint": 0,
+    "grain": 0,
+    "vign": 0
+  },
+  "rich-classic": {
+    "sat": 0.9,
+    "con": 1.17,
+    "lift": 0,
+    "warm": 4,
+    "tint": 1,
+    "grain": 0,
+    "vign": 8
+  },
+  "vivid-color": {
+    "sat": 1.12,
+    "con": 1.18,
+    "lift": 0,
+    "warm": 6,
+    "tint": 2,
+    "grain": 1,
+    "vign": 6
+  },
+  "bright-lively": {
+    "sat": 1.02,
+    "con": 1.12,
+    "lift": 4,
+    "warm": 5,
+    "tint": 1,
+    "grain": 1,
+    "vign": 3
+  },
+  "deep-mono": {
+    "sat": 0,
+    "con": 1.22,
+    "lift": 0,
+    "warm": 0,
+    "tint": 0,
+    "grain": 3,
+    "vign": 9,
+    "mono": true
+  },
+  "documentary-muted": {
+    "sat": 0.72,
+    "con": 1.08,
+    "lift": 4,
+    "warm": 2,
+    "tint": -2,
+    "grain": 3,
+    "vign": 3,
+    "chrome": true
+  },
+  "vintage-negative": {
+    "sat": 0.88,
+    "con": 1.12,
+    "lift": 6,
+    "warm": 5,
+    "tint": -3,
+    "grain": 5,
+    "vign": 5,
+    "negative": true
+  },
+  "soft-color": {
+    "sat": 0.83,
+    "con": 0.91,
+    "lift": 5,
+    "warm": 5,
+    "tint": 2,
+    "grain": 2,
+    "vign": 0
+  },
+  "natural-clear": {
+    "sat": 0.95,
+    "con": 1.1,
+    "lift": 2,
+    "warm": 3,
+    "tint": -1,
+    "grain": 0,
+    "vign": 2,
+    "clean": true
+  },
+  "airy-clear": {
+    "sat": 0.95,
+    "con": 0.93,
+    "lift": 10,
+    "warm": 2,
+    "tint": -1,
+    "grain": 0,
+    "vign": 0,
+    "airy": true
+  },
+  "korean-cream": {
+    "sat": 0.9,
+    "con": 0.92,
+    "lift": 8,
+    "warm": 6,
+    "tint": 1,
+    "grain": 1,
+    "vign": 0,
+    "airy": true
+  },
+  "ccd-flash": {
+    "sat": 1.06,
+    "con": 1.08,
+    "lift": 6,
+    "warm": -2,
+    "tint": 0,
+    "grain": 4,
+    "vign": 0,
+    "flash": true
+  },
+  "y2k-pop": {
+    "sat": 1.22,
+    "con": 1.16,
+    "lift": 2,
+    "warm": -1,
+    "tint": 4,
+    "grain": 2,
+    "vign": 4,
+    "pop": true
+  },
+  "editorial-cool": {
+    "sat": 0.86,
+    "con": 1.06,
+    "lift": 1,
+    "warm": -6,
+    "tint": -2,
+    "grain": 0,
+    "vign": 4,
+    "cool": true
+  },
+  "cinema-tealorange": {
+    "sat": 1.02,
+    "con": 1.18,
+    "lift": 0,
+    "warm": 2,
+    "tint": 0,
+    "grain": 3,
+    "vign": 10,
+    "tealorange": true
+  },
+  "hongkong-night": {
+    "sat": 1.1,
+    "con": 1.24,
+    "lift": -2,
+    "warm": -6,
+    "tint": 3,
+    "grain": 4,
+    "vign": 12,
+    "neon": true
+  },
+  "coffee-moody": {
+    "sat": 0.82,
+    "con": 1.04,
+    "lift": 4,
+    "warm": 7,
+    "tint": 1,
+    "grain": 5,
+    "vign": 8,
+    "coffee": true
+  },
+  "muted-mist": {
+    "sat": 0.68,
+    "con": 0.9,
+    "lift": 7,
+    "warm": 1,
+    "tint": 1,
+    "grain": 1,
+    "vign": 0,
+    "matte": true
+  },
+  "seasalt-summer": {
+    "sat": 1.04,
+    "con": 1.02,
+    "lift": 3,
+    "warm": -2,
+    "tint": -1,
+    "grain": 1,
+    "vign": 2,
+    "seasalt": true
+  },
+  "forest-breath": {
+    "sat": 0.92,
+    "con": 1.01,
+    "lift": 4,
+    "warm": 2,
+    "tint": -2,
+    "grain": 1,
+    "vign": 2,
+    "forest": true
+  },
+  "dreamy-mist": {
+    "sat": 0.88,
+    "con": 0.86,
+    "lift": 10,
+    "warm": 3,
+    "tint": 2,
+    "grain": 2,
+    "vign": 0,
+    "dreamy": true
+  }
+}
