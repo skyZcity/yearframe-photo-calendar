@@ -73,8 +73,8 @@ function applyStyleFilter(category='all'){
   const on=b.dataset.styleFilter===category;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
  });
  document.querySelectorAll('[data-preset]').forEach(b=>{
-  const camera=/^(leica|fuji|hasselblad)-/.test(b.dataset.preset);
-  b.classList.toggle('hidden',category==='camera'?!camera:category==='creative'?(camera||b.dataset.preset==='original'):false);
+  const classic=PRESETS.some(p=>p.id===b.dataset.preset&&p.category==='classic');
+  b.classList.toggle('hidden',category==='classic'?!classic:category==='creative'?(classic||b.dataset.preset==='original'):false);
  });
 }
 function bindMobileUI(){

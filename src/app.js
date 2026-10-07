@@ -36,28 +36,50 @@ const MAX_TOTAL = 100 * 1024 * 1024;
 const MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 const EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PRESETS = [
- {id:'original',name:'原生 · 自然',short:'原生',description:'保留原片色彩',sat:1,con:1,lift:0,warm:0,tint:0,grain:0,vign:0},
- {id:'leica-classic',name:'徕卡风 · 经典',short:'徕卡经典',description:'较深黑位，克制色彩，温暖高光',sat:.9,con:1.17,lift:0,warm:4,tint:1,grain:0,vign:8},
- {id:'leica-vivid',name:'徕卡风 · 鲜艳',short:'徕卡鲜艳',description:'更通透的反差与更饱满的暖色',sat:1.12,con:1.18,lift:0,warm:6,tint:2,grain:1,vign:6},
- {id:'leica-agile',name:'徕卡风 · 灵动',short:'徕卡灵动',description:'清爽明快，肤色偏暖，阴影更轻盈',sat:1.02,con:1.12,lift:4,warm:5,tint:1,grain:1,vign:3},
- {id:'leica-mono',name:'徕卡风 · 黑白',short:'徕卡黑白',description:'高反差黑白，细微暗角',sat:0,con:1.22,lift:0,warm:0,tint:0,grain:3,vign:9,mono:true},
- {id:'fuji-chrome',name:'富士风 · 纪实',short:'富士纪实',description:'低饱和，冷调阴影与柔和暖光',sat:.72,con:1.08,lift:4,warm:2,tint:-2,grain:3,vign:3,chrome:true},
- {id:'fuji-negative',name:'富士风 · 负片',short:'富士负片',description:'青绿阴影，偏暖高光，略抬黑位',sat:.88,con:1.12,lift:6,warm:5,tint:-3,grain:5,vign:5,negative:true},
- {id:'fuji-soft',name:'富士风 · 柔彩',short:'富士柔彩',description:'轻柔反差，温暖低饱和色彩',sat:.83,con:.91,lift:5,warm:5,tint:2,grain:2,vign:0},
- {id:'hasselblad-clean',name:'哈苏风 · 清透',short:'哈苏清透',description:'中性偏暖、层次干净、绿色更柔和',sat:.95,con:1.1,lift:2,warm:3,tint:-1,grain:0,vign:2,clean:true},
- {id:'ins-airy',name:'Ins 风 · 清透',short:'Ins清透',description:'偏亮、低反差、白感更足',sat:.95,con:.93,lift:10,warm:2,tint:-1,grain:0,vign:0,airy:true},
- {id:'korean-cream',name:'韩系 · 奶油',short:'韩系奶油',description:'奶油肤色、柔和高光、轻暖调',sat:.9,con:.92,lift:8,warm:6,tint:1,grain:1,vign:0,airy:true},
- {id:'ccd-flash',name:'CCD · 闪光机',short:'CCD闪光',description:'高亮闪光、冷白肤感、微颗粒',sat:1.06,con:1.08,lift:6,warm:-2,tint:0,grain:4,vign:0,flash:true},
- {id:'y2k-pop',name:'Y2K · 千禧感',short:'Y2K',description:'高饱和、轻冷感、潮流自拍调',sat:1.22,con:1.16,lift:2,warm:-1,tint:4,grain:2,vign:4,pop:true},
- {id:'editorial-cool',name:'杂志 · 冷调',short:'冷调杂志',description:'轻冷灰、高级感、杂志大片风',sat:.86,con:1.06,lift:1,warm:-6,tint:-2,grain:0,vign:4,cool:true},
- {id:'cinema-tealorange',name:'电影 · 青橙',short:'电影青橙',description:'橙色高光与青色阴影的电影感',sat:1.02,con:1.18,lift:0,warm:2,tint:0,grain:3,vign:10,tealorange:true},
- {id:'hongkong-night',name:'港风 · 夜色',short:'港风夜色',description:'高反差霓虹夜景，蓝紫偏色',sat:1.1,con:1.24,lift:-2,warm:-6,tint:3,grain:4,vign:12,neon:true},
- {id:'coffee-moody',name:'复古 · 咖啡',short:'复古咖啡',description:'棕调暗部、低饱和、复古生活感',sat:.82,con:1.04,lift:4,warm:7,tint:1,grain:5,vign:8,coffee:true},
- {id:'morandi-soft',name:'莫兰迪 · 柔雾',short:'莫兰迪',description:'灰调降彩、柔雾感、安静留白',sat:.68,con:.9,lift:7,warm:1,tint:1,grain:1,vign:0,matte:true},
- {id:'seasalt-summer',name:'夏日 · 海盐',short:'海盐夏日',description:'海岛蓝绿、通透清凉、旅行热门风',sat:1.04,con:1.02,lift:3,warm:-2,tint:-1,grain:1,vign:2,seasalt:true},
- {id:'forest-breath',name:'森系 · 氧气',short:'森系氧气',description:'绿色柔和、肤色干净、自然呼吸感',sat:.92,con:1.01,lift:4,warm:2,tint:-2,grain:1,vign:2,forest:true},
- {id:'dreamy-mist',name:'梦核 · 雾感',short:'梦核雾感',description:'轻雾柔焦、低对比、氛围感强',sat:.88,con:.86,lift:10,warm:3,tint:2,grain:2,vign:0,dreamy:true}
+ {id:'original',category:'natural',name:'原生 · 自然',short:'原生',description:'保留原片色彩',sat:1,con:1,lift:0,warm:0,tint:0,grain:0,vign:0},
+ {id:'rich-classic',category:'classic',name:'经典 · 浓郁',short:'经典浓郁',description:'较深黑位，克制色彩，温暖高光',sat:.9,con:1.17,lift:0,warm:4,tint:1,grain:0,vign:8},
+ {id:'vivid-color',category:'classic',name:'浓彩 · 鲜明',short:'浓彩鲜明',description:'更通透的反差与更饱满的暖色',sat:1.12,con:1.18,lift:0,warm:6,tint:2,grain:1,vign:6},
+ {id:'bright-lively',category:'classic',name:'灵动 · 明亮',short:'灵动明亮',description:'清爽明快，肤色偏暖，阴影更轻盈',sat:1.02,con:1.12,lift:4,warm:5,tint:1,grain:1,vign:3},
+ {id:'deep-mono',category:'classic',name:'深调 · 黑白',short:'深调黑白',description:'高反差黑白，细微暗角',sat:0,con:1.22,lift:0,warm:0,tint:0,grain:3,vign:9,mono:true},
+ {id:'documentary-muted',category:'classic',name:'低饱和 · 纪实',short:'低饱和纪实',description:'低饱和，冷调阴影与柔和暖光',sat:.72,con:1.08,lift:4,warm:2,tint:-2,grain:3,vign:3,chrome:true},
+ {id:'vintage-negative',category:'classic',name:'复古 · 负片',short:'复古负片',description:'青绿阴影，偏暖高光，略抬黑位',sat:.88,con:1.12,lift:6,warm:5,tint:-3,grain:5,vign:5,negative:true},
+ {id:'soft-color',category:'classic',name:'柔和 · 彩色',short:'柔和彩色',description:'轻柔反差，温暖低饱和色彩',sat:.83,con:.91,lift:5,warm:5,tint:2,grain:2,vign:0},
+ {id:'natural-clear',category:'classic',name:'自然 · 清透',short:'自然清透',description:'中性偏暖、层次干净、绿色更柔和',sat:.95,con:1.1,lift:2,warm:3,tint:-1,grain:0,vign:2,clean:true},
+ {id:'airy-clear',category:'creative',name:'明亮 · 清透',short:'明亮清透',description:'偏亮、低反差、白感更足',sat:.95,con:.93,lift:10,warm:2,tint:-1,grain:0,vign:0,airy:true},
+ {id:'korean-cream',category:'creative',name:'韩系 · 奶油',short:'韩系奶油',description:'奶油肤色、柔和高光、轻暖调',sat:.9,con:.92,lift:8,warm:6,tint:1,grain:1,vign:0,airy:true},
+ {id:'ccd-flash',category:'creative',name:'CCD · 闪光机',short:'CCD闪光',description:'高亮闪光、冷白肤感、微颗粒',sat:1.06,con:1.08,lift:6,warm:-2,tint:0,grain:4,vign:0,flash:true},
+ {id:'y2k-pop',category:'creative',name:'Y2K · 千禧感',short:'Y2K',description:'高饱和、轻冷感、潮流自拍调',sat:1.22,con:1.16,lift:2,warm:-1,tint:4,grain:2,vign:4,pop:true},
+ {id:'editorial-cool',category:'creative',name:'杂志 · 冷调',short:'冷调杂志',description:'轻冷灰、高级感、杂志大片风',sat:.86,con:1.06,lift:1,warm:-6,tint:-2,grain:0,vign:4,cool:true},
+ {id:'cinema-tealorange',category:'creative',name:'电影 · 青橙',short:'电影青橙',description:'橙色高光与青色阴影的电影感',sat:1.02,con:1.18,lift:0,warm:2,tint:0,grain:3,vign:10,tealorange:true},
+ {id:'hongkong-night',category:'creative',name:'港风 · 夜色',short:'港风夜色',description:'高反差霓虹夜景，蓝紫偏色',sat:1.1,con:1.24,lift:-2,warm:-6,tint:3,grain:4,vign:12,neon:true},
+ {id:'coffee-moody',category:'creative',name:'复古 · 咖啡',short:'复古咖啡',description:'棕调暗部、低饱和、复古生活感',sat:.82,con:1.04,lift:4,warm:7,tint:1,grain:5,vign:8,coffee:true},
+ {id:'muted-mist',category:'creative',name:'低彩 · 柔雾',short:'低彩柔雾',description:'灰调降彩、柔雾感、安静留白',sat:.68,con:.9,lift:7,warm:1,tint:1,grain:1,vign:0,matte:true},
+ {id:'seasalt-summer',category:'creative',name:'夏日 · 海盐',short:'海盐夏日',description:'海岛蓝绿、通透清凉、旅行清凉感',sat:1.04,con:1.02,lift:3,warm:-2,tint:-1,grain:1,vign:2,seasalt:true},
+ {id:'forest-breath',category:'creative',name:'森系 · 氧气',short:'森系氧气',description:'绿色柔和、肤色干净、自然呼吸感',sat:.92,con:1.01,lift:4,warm:2,tint:-2,grain:1,vign:2,forest:true},
+ {id:'dreamy-mist',category:'creative',name:'梦核 · 雾感',short:'梦核雾感',description:'轻雾柔焦、低对比、氛围感强',sat:.88,con:.86,lift:10,warm:3,tint:2,grain:2,vign:0,dreamy:true}
 ];
+// Compatibility identifiers only. Never use these keys as display names or new exports.
+const LEGACY_PRESET_IDS = Object.freeze({
+ "leica-classic": "rich-classic",
+ "leica-vivid": "vivid-color",
+ "leica-agile": "bright-lively",
+ "leica-mono": "deep-mono",
+ "fuji-chrome": "documentary-muted",
+ "fuji-negative": "vintage-negative",
+ "fuji-soft": "soft-color",
+ "hasselblad-clean": "natural-clear",
+ "ins-airy": "airy-clear",
+ "morandi-soft": "muted-mist"
+});
+const LEGACY_COLLAGE_IDS = Object.freeze({polaroid:'instant-frame'});
+function normalizePresetId(id) {
+ const key=typeof id==='string'&&Object.hasOwn(LEGACY_PRESET_IDS,id)?LEGACY_PRESET_IDS[id]:id;
+ return PRESETS.some(p=>p.id===key)?key:'original';
+}
+function normalizeCollageStyleId(id) {
+ const key=typeof id==='string'&&Object.hasOwn(LEGACY_COLLAGE_IDS,id)?LEGACY_COLLAGE_IDS[id]:id;
+ return typeof key==='string'&&Object.hasOwn(COLLAGE_STYLES,key)?key:'clean';
+}
 const TEXT_STYLES = {
  modern:{label:'现代简约',titleFamily:FONT_SANS,titleWeight:600,captionFamily:FONT_SANS,captionWeight:400,metaFamily:FONT_SANS,desc:'清爽明朗'},
  serif:{label:'雅致宋体',titleFamily:FONT_SERIF,titleWeight:500,captionFamily:FONT_SERIF,captionWeight:400,metaFamily:FONT_SERIF,desc:'文艺书卷'},
@@ -179,7 +201,7 @@ function saveOpenAiConfig(cfg) {
 }
 const COLLAGE_STYLES = {
  clean:{label:'极简拼贴',bg:'#f7f5ef',gap:.028,frame:0,round:.02,shadow:false},
- polaroid:{label:'拍立得',bg:'#f0eee9',gap:.036,frame:.06,round:.012,shadow:true,polaroid:true},
+ 'instant-frame':{label:'留白相框',bg:'#f0eee9',gap:.036,frame:.06,round:.012,shadow:true,instantFrame:true},
  scrapbook:{label:'手账纸感',bg:'#f3ecdf',gap:.03,frame:.02,round:.016,shadow:true,scrapbook:true},
  editorial:{label:'杂志版式',bg:'#f7f6f1',gap:.018,frame:.012,round:0,shadow:false,editorial:true},
  film:{label:'胶片联络',bg:'#23211d',gap:.022,frame:.018,round:0,shadow:false,film:true},
@@ -469,7 +491,7 @@ function collageCanvas(page,w,h,original=false,cache=true){
  if(!ids.length){placeholder(ctx,w,h);} else {
   rects.slice(0,ids.length).forEach((r,i)=>{
    const img=imageCache.get(ids[i]);if(!img)return;const frame=style.frame?Math.min(r.w,r.h)*Math.min(.15,style.frame*2):0;let x=r.x,y=r.y,rw=r.w,rh=r.h;
-   if(style.polaroid){ctx.save();ctx.translate(x+rw/2,y+rh/2);ctx.rotate(((i%2)?1:-1)*(0.02+i*0.003));ctx.fillStyle='#fffefb';ctx.shadowColor='rgba(0,0,0,.16)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;ctx.fillRect(-rw/2,-rh/2,rw,rh);ctx.shadowColor='transparent';const inner={x:-rw/2+frame,y:-rh/2+frame,w:rw-frame*2,h:rh-frame*2-frame*1.4};ctx.beginPath();ctx.rect(inner.x,inner.y,inner.w,inner.h);ctx.clip();drawSingleImageCover(ctx,img,inner);ctx.restore();return;}
+   if(style.instantFrame){ctx.save();ctx.translate(x+rw/2,y+rh/2);ctx.rotate(((i%2)?1:-1)*(0.02+i*0.003));ctx.fillStyle='#fffefb';ctx.shadowColor='rgba(0,0,0,.16)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;ctx.fillRect(-rw/2,-rh/2,rw,rh);ctx.shadowColor='transparent';const inner={x:-rw/2+frame,y:-rh/2+frame,w:rw-frame*2,h:rh-frame*2-frame*1.4};ctx.beginPath();ctx.rect(inner.x,inner.y,inner.w,inner.h);ctx.clip();drawSingleImageCover(ctx,img,inner);ctx.restore();return;}
    if(style.scrapbook){ctx.save();ctx.translate(x+rw/2,y+rh/2);ctx.rotate(((i%3)-1)*0.028);ctx.fillStyle='#fffdfa';ctx.shadowColor='rgba(0,0,0,.13)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;roundedRectPath(ctx,-rw/2,-rh/2,rw,rh,radius);ctx.fill();ctx.shadowColor='transparent';ctx.save();roundedRectPath(ctx,-rw/2+frame,-rh/2+frame,rw-frame*2,rh-frame*2,radius*.8);ctx.clip();drawSingleImageCover(ctx,img,{x:-rw/2+frame,y:-rh/2+frame,w:rw-frame*2,h:rh-frame*2});ctx.restore();ctx.fillStyle=i%2?'#f7d7b6':'#ced8ed';ctx.fillRect(-rw*.18,-rh/2-6,rw*.36,12);ctx.restore();return;}
    if(style.film){ctx.fillStyle='#1f1d1a';ctx.fillRect(x,y,rw,rh);ctx.fillStyle='#fff';for(let n=0;n<3;n++){ctx.fillRect(x+rw*.06+n*rw*.28,y+4,rw*.1,5);ctx.fillRect(x+rw*.06+n*rw*.28,y+rh-9,rw*.1,5);}x+=frame;y+=frame;rw-=frame*2;rh-=frame*2;}
    if(style.editorial){ctx.fillStyle='#fff';ctx.fillRect(x,y,rw,rh);ctx.fillStyle='#222';font(ctx,Math.min(w,h)*.04,600,FONT);ctx.fillText(String(i+1).padStart(2,'0'),x+rw-12,y+rh-12);x+=frame;y+=frame;rw-=frame*2;rh-=frame*2;}
@@ -1142,7 +1164,7 @@ function scheduleSave(){
 }
 function downloadBlobDirect(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function saveProjectFile(){if(importing||exportBusy){toast('照片正在读取，读取完成后才能保存完整项目');return;}downloadBlob(new Blob([JSON.stringify(state)],{type:'application/json'}),`岁映_${state.year}_相册项目.yearframe.json`);toast('项目文件已生成，内含照片和编辑参数，请妥善保存');}
-function cleanEdit(edit={}){edit=edit&&typeof edit==='object'?edit:{};const e={...EDIT_DEFAULT};const ranges={zoom:[1,4],panX:[-1,1],panY:[-1,1],straighten:[-30,30],strength:[0,100],exposure:[-2,2],contrast:[-50,50],saturation:[-100,100],temp:[-50,50],tint:[-50,50],highlights:[-50,50],shadows:[-50,50],grain:[0,50],vignette:[0,50]};for(const[k,[a,b]]of Object.entries(ranges))if(Number.isFinite(edit[k]))e[k]=clamp(edit[k],a,b);e.rotation=[0,90,180,270].includes(edit.rotation)?edit.rotation:0;e.flipX=edit.flipX===-1?-1:1;e.preset=PRESETS.some(p=>p.id===edit.preset)?edit.preset:'original';return e;}
+function cleanEdit(edit={}){edit=edit&&typeof edit==='object'?edit:{};const e={...EDIT_DEFAULT};const ranges={zoom:[1,4],panX:[-1,1],panY:[-1,1],straighten:[-30,30],strength:[0,100],exposure:[-2,2],contrast:[-50,50],saturation:[-100,100],temp:[-50,50],tint:[-50,50],highlights:[-50,50],shadows:[-50,50],grain:[0,50],vignette:[0,50]};for(const[k,[a,b]]of Object.entries(ranges))if(Number.isFinite(edit[k]))e[k]=clamp(edit[k],a,b);e.rotation=[0,90,180,270].includes(edit.rotation)?edit.rotation:0;e.flipX=edit.flipX===-1?-1:1;e.preset=normalizePresetId(edit.preset);return e;}
 async function validateProject(raw){
  if(!raw||![1,2,3,4,5].includes(raw.version)||raw.app!=='Yearframe'||!Array.isArray(raw.pages)||raw.pages.length<12||raw.pages.length>72||!raw.photos||typeof raw.photos!=='object'||Array.isArray(raw.photos))throw new Error('不是支持的岁映项目文件');
  if(!Number.isInteger(raw.year)||raw.year<1900||raw.year>2100)throw new Error('项目年份无效');
@@ -1151,7 +1173,7 @@ async function validateProject(raw){
  for(const p of raw.pages){
   if(!p||!['month','event'].includes(p.type)||typeof p.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(p.id)||seen.has(p.id))throw new Error('页面标识或类型无效');seen.add(p.id);
   if(p.type==='month'){if(!Number.isInteger(p.month)||p.month<1||p.month>12||months.has(p.month))throw new Error('月份页缺失或重复');months.add(p.month);}else if(!parseDate(p.date))throw new Error('纪念日期无效');
-  result.pages.push({id:p.id,type:p.type,month:p.type==='month'?p.month:null,photoId:typeof p.photoId==='string'?p.photoId:null,photoIds:Array.isArray(p.photoIds)?p.photoIds.filter(id=>typeof id==='string').slice(0,9):[],mediaMode:p.mediaMode==='collage'?'collage':'single',collageCount:Number.isFinite(p.collageCount)?Math.round(clamp(p.collageCount,2,9)):4,collageStyle:Object.hasOwn(COLLAGE_STYLES,p.collageStyle)?p.collageStyle:'clean',template:['minimal','film','full','split','postcard'].includes(p.template)?p.template:'minimal',caption:typeof p.caption==='string'?p.caption.slice(0,90):'',textStyle:Object.hasOwn(TEXT_STYLES,p.textStyle)?p.textStyle:'modern',overlayOpacity:Number.isFinite(p.overlayOpacity)?clamp(p.overlayOpacity,0,100):72,edit:cleanEdit(p.edit),...(p.type==='event'?{title:typeof p.title==='string'?p.title.slice(0,28)||'我们的纪念日':'我们的纪念日',date:p.date,repeat:!!p.repeat,markStyle:['sketch','filled'].includes(p.markStyle)?p.markStyle:'sketch'}: {})});
+  result.pages.push({id:p.id,type:p.type,month:p.type==='month'?p.month:null,photoId:typeof p.photoId==='string'?p.photoId:null,photoIds:Array.isArray(p.photoIds)?p.photoIds.filter(id=>typeof id==='string').slice(0,9):[],mediaMode:p.mediaMode==='collage'?'collage':'single',collageCount:Number.isFinite(p.collageCount)?Math.round(clamp(p.collageCount,2,9)):4,collageStyle:normalizeCollageStyleId(p.collageStyle),template:['minimal','film','full','split','postcard'].includes(p.template)?p.template:'minimal',caption:typeof p.caption==='string'?p.caption.slice(0,90):'',textStyle:Object.hasOwn(TEXT_STYLES,p.textStyle)?p.textStyle:'modern',overlayOpacity:Number.isFinite(p.overlayOpacity)?clamp(p.overlayOpacity,0,100):72,edit:cleanEdit(p.edit),...(p.type==='event'?{title:typeof p.title==='string'?p.title.slice(0,28)||'我们的纪念日':'我们的纪念日',date:p.date,repeat:!!p.repeat,markStyle:['sketch','filled'].includes(p.markStyle)?p.markStyle:'sketch'}: {})});
  }
  if(months.size!==12)throw new Error('项目必须恰好包含 12 个月份页');
  const entries=Object.entries(raw.photos);if(entries.length>150)throw new Error('项目照片数量超过 150 张');
@@ -1226,12 +1248,12 @@ async function performExport(){
   for(let i=0;i<pages.length;i++){
    if(cancelExportRequested)throw new Error('已取消导出');const p=pages[i];$('exportStatus').textContent=`正在生成 ${i+1} / ${pages.length}：${p.type==='month'?(CAL_LANGS[state.calLang]||CAL_LANGS.zh).months[p.month-1]:p.title}`;await nextFrame();
    const canvas=makeCanvas(d.w,d.h);renderPage(p,canvas,{guides:false,cache:false});const blob=await imageBlob(canvas,format,ppi);canvas.width=1;canvas.height=1;
-   const name=filename(p,state.pages.findIndex(x=>x.id===p.id),format);entries.push({name,data:blob});manifest.push({file:name,type:p.type,month:p.month,title:p.title||null,date:p.type==='event'?eventOccurrence(p):null,width:d.w,height:d.h,ppi,photoEffectivePpi:qualityPpi(p),hasPhoto:pageHasPhoto(p),mediaMode:p.mediaMode,collageCount:p.collageCount,collageStyle:p.collageStyle,template:p.template,textStyle:p.textStyle,overlayOpacity:p.overlayOpacity,preset:p.edit.preset});$('exportProgress').value=(i+1)/pages.length*90;
+   const name=filename(p,state.pages.findIndex(x=>x.id===p.id),format);entries.push({name,data:blob});manifest.push({file:name,type:p.type,month:p.month,title:p.title||null,date:p.type==='event'?eventOccurrence(p):null,width:d.w,height:d.h,ppi,photoEffectivePpi:qualityPpi(p),hasPhoto:pageHasPhoto(p),mediaMode:p.mediaMode,collageCount:p.collageCount,collageStyle:normalizeCollageStyleId(p.collageStyle),template:p.template,textStyle:p.textStyle,overlayOpacity:p.overlayOpacity,preset:normalizePresetId(p.edit.preset)});$('exportProgress').value=(i+1)/pages.length*90;
   }
   if(cancelExportRequested)throw new Error('已取消导出');$('exportStatus').textContent='正在整理导出文件…';await nextFrame();
   if($('exportScope').value==='current')downloadBlob(entries[0].data,entries[0].name);
   else{
-   entries.push({name:'打印说明.txt',data:`岁映 Yearframe — ${state.year} 相册日历\n\n本册共 ${pages.length} 张独立照片：${pages.filter(p=>p.type==='month').length} 个月历 + ${pages.filter(p=>p.type==='event').length} 张纪念日。部分页面可使用单图或最多 9 张的拼图版式。\n每张 ${d.w}×${d.h} 像素，${ppi} PPI，${state.orientation==='portrait'?'4×6':'6×4'} 英寸。\n图像使用浏览器 sRGB 画布渲染。JPEG 包含 JFIF 密度；PNG 包含 pHYs 与 sRGB 标记。\n辅助网格、安全线均不包含在输出中。\n\n请使用 4×6 英寸（101.6×152.4 mm）相纸，选择正确纸张类型、方向和缩放。无边距驱动可能略微裁切边缘。\n安全线距成品边缘 3 mm；它不是额外出血，也不保证所有驱动都不裁切。\n请先试印一张；不要把 300 PPI 与打印机墨滴 DPI 混淆。低清原图放大不能增加细节。\n风格是独立近似调色，含徕卡/富士/哈苏取向参考，非官方预设。\n如已开启，可在图片中导出农历、小型节假日标注与红圈手写风特殊日期。节假日为常见公历/农历节日提示，不包含国务院调休排班。\n原始照片与参数不在本 ZIP 内，请另行保存项目文件。\n`});
+   entries.push({name:'打印说明.txt',data:`岁映 Yearframe — ${state.year} 相册日历\n\n本册共 ${pages.length} 张独立照片：${pages.filter(p=>p.type==='month').length} 个月历 + ${pages.filter(p=>p.type==='event').length} 张纪念日。部分页面可使用单图或最多 9 张的拼图版式。\n每张 ${d.w}×${d.h} 像素，${ppi} PPI，${state.orientation==='portrait'?'4×6':'6×4'} 英寸。\n图像使用浏览器 sRGB 画布渲染。JPEG 包含 JFIF 密度；PNG 包含 pHYs 与 sRGB 标记。\n辅助网格、安全线均不包含在输出中。\n\n请使用 4×6 英寸（101.6×152.4 mm）相纸，选择正确纸张类型、方向和缩放。无边距驱动可能略微裁切边缘。\n安全线距成品边缘 3 mm；它不是额外出血，也不保证所有驱动都不裁切。\n请先试印一张；不要把 300 PPI 与打印机墨滴 DPI 混淆。低清原图放大不能增加细节。\n色彩预设独立设计，名称仅描述视觉效果，不表示任何第三方品牌的授权、合作或认证。\n如已开启，可在图片中导出农历、小型节假日标注与红圈手写风特殊日期。节假日为常见公历/农历节日提示，不包含国务院调休排班。\n原始照片与参数不在本 ZIP 内，请另行保存项目文件。\n`});
    entries.push({name:'导出清单.json',data:JSON.stringify({app:'Yearframe',version:VERSION,year:state.year,orientation:state.orientation,calLang:state.calLang,showLunar:state.showLunar,showHolidays:state.showHolidays,ppi,pages:manifest},null,2)});
    const zip=await zipStore(entries);if(cancelExportRequested)throw new Error('已取消导出');downloadBlob(zip,`岁映_${state.year}_${pages.length}页_6寸_${ppi}PPI.zip`);
   }

@@ -31,8 +31,8 @@ with sync_playwright() as p:
  page.locator('#photoInput').set_input_files(str(PHOTO));page.wait_for_timeout(900)
  assert page.evaluate('Yearframe.getCurrent().photoId !== null')
  results.append('Local JPEG import: PASS')
- page.locator('[data-preset="fuji-chrome"]').click();page.wait_for_timeout(100)
- assert page.evaluate('Yearframe.getCurrent().edit.preset')=='fuji-chrome'
+ page.locator('[data-preset="documentary-muted"]').click();page.wait_for_timeout(100)
+ assert page.evaluate('Yearframe.getCurrent().edit.preset')=='documentary-muted'
  page.locator('#rotateRight').click();assert page.evaluate('Yearframe.getCurrent().edit.rotation')==90
  page.locator('#undoBtn').click();assert page.evaluate('Yearframe.getCurrent().edit.rotation')==0
  page.locator('#redoBtn').click();assert page.evaluate('Yearframe.getCurrent().edit.rotation')==90
