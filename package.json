@@ -10,7 +10,8 @@
     "build": "node scripts/build-workers.mjs",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "check": "node --test tests/workers-build.test.mjs"
+    "check": "node --test tests/workers-build.test.mjs tests/preset-naming.test.mjs",
+    "check:naming": "node --test tests/preset-naming.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

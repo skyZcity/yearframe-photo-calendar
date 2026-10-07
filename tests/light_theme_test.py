@@ -35,13 +35,13 @@ with sync_playwright() as p:
       const backup=JSON.parse(JSON.stringify(state));backup.version=5;backup.paperAging=95;
       backup.photos={restorePhoto:{id:'restorePhoto',name:'test.jpg',data:image.toDataURL('image/jpeg'),width:800,height:1000}};
       backup.photoOrder=['restorePhoto'];backup.pages[0].photoId='restorePhoto';
-      backup.pages[0].caption='保留寄语';backup.pages[0].edit.preset='leica-vivid';
+      backup.pages[0].caption='保留寄语';backup.pages[0].edit.preset='vivid-color';
       const validated=await Yearframe.validateProject(backup);
       return {v:validated.state.version,aging:'paperAging' in validated.state,
         photo:validated.state.pages[0].photoId,caption:validated.state.pages[0].caption,
         preset:validated.state.pages[0].edit.preset,photos:validated.loaded.size};
     }''')
-    assert result == {'v':4,'aging':False,'photo':'restorePhoto','caption':'保留寄语','preset':'leica-vivid','photos':1}, result
+    assert result == {'v':4,'aging':False,'photo':'restorePhoto','caption':'保留寄语','preset':'vivid-color','photos':1}, result
     record('v5 backup migration keeps photos, order, caption and photo filter; drops paper aging')
     values = page.evaluate('''async () => {
       const s=Yearframe.getState();s.year=2026;s.showLunar=true;s.showHolidays=true;
