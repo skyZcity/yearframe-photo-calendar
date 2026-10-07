@@ -86,6 +86,11 @@ function bindMobileUI(){
   mobileExpanded=!mobileExpanded;document.body.classList.toggle('sheet-expanded',mobileExpanded);
   document.querySelectorAll('[data-sheet-expand]').forEach(btn=>{btn.textContent=mobileExpanded?'缩小':'展开';btn.setAttribute('aria-pressed',String(mobileExpanded));});resizePreview();
  });
+ $('canvasStage').addEventListener('click',e=>{
+  if(!mobileEnabled()||mobilePane==='none')return;
+  if(e.target.closest('.canvas-tools'))return;
+  setMobilePane('none');
+ });
  $('mobileMenuBtn').onclick=()=>{$('mobileSaveState').textContent=$('saveState').textContent;$('mobileMenuDialog').showModal();};
  document.querySelectorAll('[data-forward]').forEach(b=>b.onclick=()=>{
   $('mobileMenuDialog').close();$(b.dataset.forward).click();

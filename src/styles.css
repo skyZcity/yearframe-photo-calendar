@@ -537,7 +537,7 @@ input[type=checkbox] {
 .page-card.active .thumb-wrap {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(179, 88, 54, 0.22), 0 4px 14px rgba(179, 88, 54, 0.12);
-  background: #FDF3EC;
+  background: #FAF5EE;
 }
 
 .page-card:hover .thumb-wrap {
