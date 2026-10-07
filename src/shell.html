@@ -1,98 +1,503 @@
 <!DOCTYPE html>
 
 <html lang="zh-CN">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" name="viewport"/>
-<meta content="#FAF7F2" name="theme-color"/>
-<meta content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src data: blob:; connect-src 'self' https: http:; font-src 'self' data: https://fonts.gstatic.com; worker-src blob: 'self'; child-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
-<title>岁映 Yearframe · H5 温馨手作相册日历</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-<style>/*__STYLE__*/</style>
-<meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="岁映" name="apple-mobile-web-app-title"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><meta content="telephone=no" name="format-detection"/></head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+        name="viewport" />
+    <meta content="#FAF7F2" name="theme-color" />
+    <meta
+        content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src data: blob:; connect-src 'self' https: http:; font-src 'self' data: https://fonts.gstatic.com; worker-src blob: 'self'; child-src blob: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+        http-equiv="Content-Security-Policy" />
+    <title>岁映 Yearframe · 温馨手作相册日历</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /*__STYLE__*/
+    </style>
+    <meta content="yes" name="mobile-web-app-capable" />
+    <meta content="yes" name="apple-mobile-web-app-capable" />
+    <meta content="岁映" name="apple-mobile-web-app-title" />
+    <meta content="default" name="apple-mobile-web-app-status-bar-style" />
+    <meta content="telephone=no" name="format-detection" />
+</head>
+
 <body data-mobile-pane="none">
-<header class="app-header">
-<a aria-label="岁映首页" class="brand" href="#"><span class="brand-icon">◫</span><span>岁映 <small>YEARFRAME</small></span><span class="brand-divider"></span><span class="brand-subtitle">温存岁月 · 手作相册日历</span></a>
-<div class="header-actions"><span class="save-state" id="saveState">仅在本机处理</span><button class="text-button" id="helpBtn">使用说明</button><button class="text-button" id="aiConfigHeaderBtn" title="配置通用大模型接口">AI 设置</button><button class="button quiet" id="newProject">新建</button><button class="button quiet" id="openProject">打开项目</button><button class="button quiet" id="saveProject">保存项目</button><button class="button primary" id="exportBtn">导出作品</button><button aria-haspopup="dialog" aria-label="项目与使用说明" class="icon-button mobile-only" id="mobileMenuBtn" type="button">•••</button></div>
-</header>
-<main class="workspace">
-<aside class="sidebar"><div class="mobile-sheet-heading mobile-only"><div><span class="sheet-kicker">YOUR YEAR</span><strong id="mobileSidebarTitle">月份与纪念日</strong></div><div class="sheet-actions"><button aria-label="展开编辑面板" aria-pressed="false" data-sheet-expand="" type="button">展开</button><button aria-label="收起面板" data-sheet-close="" type="button">完成</button></div></div>
-<div class="project-heading"><p class="eyebrow">YOUR YEAR, YOUR STORIES</p><h1>把日子，留成照片。</h1><p class="subtext">十二个月，以及不想忘记的每一天。</p></div>
-<div class="global-settings"><label class="field-label" for="yearInput">日历年份</label><div class="year-control"><button aria-label="上一年" id="prevYear">−</button><input aria-label="日历年份" enterkeyhint="done" id="yearInput" inputmode="numeric" max="2100" min="1900" type="number" value="2026"/><button aria-label="下一年" id="nextYear">＋</button></div><div class="segmented orientation"><button class="active" data-orientation="portrait">▯ 竖版 4×6</button><button data-orientation="landscape">▭ 横版 6×4</button></div></div>
-<div class="side-tabs" role="tablist"><button aria-selected="true" class="active" id="pagesTab" role="tab">页面 <span id="pageCount">12</span></button><button aria-selected="false" id="photosTab" role="tab">照片 <span id="photoCount">0</span></button></div>
-<div class="side-scroll" id="pagePanel"><div class="section-heading"><span>十二个月</span><span class="muted">12 PAGES</span></div><div class="page-grid" id="monthPages"></div><div class="section-heading event-heading"><span>特别纪念日 <small id="eventCount">0</small></span><button aria-label="添加纪念日" class="plus-button" id="addEvent">＋</button></div><div class="event-list" id="eventPages"></div><button class="add-event-empty" id="addEventEmpty">＋ 为特别的一天，单独留一页</button></div>
-<div class="side-scroll hidden" id="photoPanel"><button class="button full upload-lib" id="importPhotos">＋ 导入照片到素材库</button><button class="button quiet full" id="batchAssign">批量导入并排入月历</button><button class="text-button full" id="batchApplyImportOrder">按素材顺序重排月历</button><button class="text-button full" id="autoAssign">按文件名顺序填充空白月历页</button><p class="hint">顺序以手机相册/文件选择器返回的列表为准，并非保证点选先后顺序。素材可用前移/后移按钮调整；重排前会询问是否覆盖。</p><div class="photo-library" id="photoLibrary"></div></div>
-<div class="sidebar-bottom"><span class="privacy-dot"></span>本地制作 · 无账号 · 不上传照片<br/><small id="readiness">已添加照片 0 / 12 页</small></div>
-</aside>
-<section class="editor">
-<div class="editor-top"><div><span class="eyebrow" id="pageKicker">MONTHLY CALENDAR</span><h2 id="currentTitle">一月 <span>/ January</span></h2></div><div class="lang-switch-wrap" id="editorLangSwitch" title="切换日历多语言显示"><div aria-label="日历多语言切换" class="segmented mini lang-segmented" role="group"><button class="active" data-cal-lang="zh" type="button">中文</button><button data-cal-lang="ja" type="button">日本語</button><button data-cal-lang="ko" type="button">한국어</button><button data-cal-lang="en" type="button">EN</button></div></div><div class="editor-nav"><button aria-label="撤销" class="icon-button" id="undoBtn" title="撤销 Ctrl/⌘ Z">↶</button><button aria-label="重做" class="icon-button" id="redoBtn" title="重做 Ctrl/⌘ Shift Z">↷</button><i></i><button aria-label="上一页" class="icon-button" id="prevPage" title="上一页">‹</button><span id="pagePosition">01 / 12</span><button aria-label="下一页" class="icon-button" id="nextPage" title="下一页">›</button></div></div>
-<div class="canvas-stage" id="canvasStage"><div class="paper-wrap"><canvas aria-label="日历预览，单指拖动、双指缩放单张照片；拼图使用自动居中裁切" height="900" id="preview" role="img" tabindex="0" width="600"></canvas><span class="paper-size size-top" id="sizeTop">101.6 mm</span><span class="paper-size size-side" id="sizeSide">152.4 mm</span></div></div>
-<div class="canvas-tools"><div class="guide-group"><label for="gridMode">构图网格</label><select id="gridMode"><option value="thirds">九宫格</option><option value="golden">黄金分割</option><option value="fine">6×6 网格</option><option value="off">关闭</option></select><label class="check"><input checked="" id="safeGuide" type="checkbox"/>3 mm 安全线</label></div><button aria-pressed="false" class="button compare" id="compareBtn">◐ 查看原图</button></div>
-<div class="editor-footer"><span id="qualityStatus">上传照片后，可检查裁剪后的打印清晰度</span><span>辅助线不会出现在导出图片中</span><span class="mobile-only" id="touchHint">单指移动 · 双指缩放照片</span></div>
-</section>
-<aside class="inspector">
-<div class="inspector-heading"><h3>创作面板</h3><span class="tag">6 寸照片</span><div class="sheet-actions mobile-only"><button aria-label="展开编辑面板" aria-pressed="false" data-sheet-expand="" type="button">展开</button><button aria-label="收起面板" data-sheet-close="" type="button">完成</button></div></div>
-<section class="panel-section" data-mobile-group="compose" id="compositionPanel"><div class="section-title"><h4>照片与构图</h4><button class="text-button" id="resetCrop">重置构图</button></div><button class="photo-drop" id="choosePhoto"><span class="upload-symbol">＋</span><span id="photoLabel">为这一页添加照片</span><small id="photoInfo">支持 JPG、PNG、WebP、HEIC 照片</small></button><label class="field-label" for="mediaMode">图片模式</label><select id="mediaMode"><option value="single">单张照片</option><option value="collage">拼图（最多九宫格）</option></select><div class="hidden" id="collageSettings"><div class="form-row two"><label>拼图张数<select id="collageCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>拼图风格<select id="collageStyle"><option value="clean">极简拼贴</option><option value="polaroid">拍立得</option><option value="scrapbook">手账纸感</option><option value="editorial">杂志版式</option><option value="film">胶片联络</option><option value="pastel">奶油糖纸</option></select></label></div><button class="text-button full" id="fillCollage">按导入顺序填充拼图</button><p class="hint">拼图支持 2–9 张。当前版本自动居中裁切每张素材，不提供逐格单独拖拽。</p></div><div class="photo-actions"><button class="button compact" id="rotateLeft" title="逆时针旋转90°">↶ 90°</button><button class="button compact" id="rotateRight" title="顺时针旋转90°">↷ 90°</button><button class="button compact" id="flipPhoto" title="水平镜像">⇆ 镜像</button><button class="button compact" id="centerPhoto">居中</button></div><div class="range-field"><label for="zoom">缩放 <output id="zoomValue">100%</output></label><input data-edit="zoom" id="zoom" max="4" min="1" step="0.01" type="range"/></div><div class="range-field"><label for="straighten">水平校正 <output id="straightenValue">0°</output></label><input data-edit="straighten" id="straighten" max="30" min="-30" step="0.1" type="range"/></div><p class="hint">单图模式支持在照片上拖动取景、滚轮缩放。拼图模式下可直接选择多张图自动排版。</p></section>
-<section class="panel-section" data-mobile-group="tone" id="stylePanel"><div class="section-title"><h4>照片风格</h4><span class="tiny-label">COLOR STORIES</span></div><div aria-label="筛选照片风格" class="style-filters"><button aria-pressed="true" class="active" data-style-filter="all" type="button">全部 21</button><button aria-pressed="false" data-style-filter="camera" type="button">相机取向</button><button aria-pressed="false" data-style-filter="creative" type="button">创意色彩</button></div><div class="presets" id="presets"></div><div class="range-field"><label for="strength">风格强度 <output id="strengthValue">100%</output></label><input data-edit="strength" id="strength" max="100" min="0" step="1" type="range"/></div><button class="text-button full" id="applyStyleAll">将此风格应用到所有页面 ↗</button><p class="hint brand-note">1 款原生 + 20 款调色。均为独立近似风格，非官方算法或授权 LUT。</p></section>
-<details class="panel-section" data-mobile-group="tone" id="tonePanel"><summary>精细调色 <span>EXPOSURE &amp; TONE</span></summary><div id="adjustments"></div><button class="text-button full" id="resetTone">重置调色（保留构图）</button></details>
-<section class="panel-section" data-mobile-group="layout" id="layoutPanel"><div class="section-title"><h4>版式与文字</h4><button class="text-button" id="applyLayoutAll">应用全册</button></div><div class="layout-choices"><button class="layout-choice active" data-template="minimal"><span class="layout-mini mini-minimal"></span>挚简留白</button><button class="layout-choice" data-template="film"><span class="layout-mini mini-film"></span>胶片边框</button><button class="layout-choice" data-template="full"><span class="layout-mini mini-full"></span>满版叠印</button><button class="layout-choice" data-template="split"><span class="layout-mini mini-split"></span>分栏叙事</button><button class="layout-choice" data-template="postcard"><span class="layout-mini mini-postcard"></span>明信片框</button></div><div class="range-field" id="overlaySettings"><label for="overlayOpacity">叠印遮罩浓度 <output id="overlayOpacityValue">72%</output></label><input id="overlayOpacity" max="100" min="0" step="1" type="range"/></div>
-<div class="style-field-head"><label class="field-label" for="textStyle">字体风格</label><span class="style-count-tag" id="textStyleCountTag">13 款风格</span></div>
-<select class="hidden" id="textStyle">
-<option value="modern">现代简约 · Clean Sans</option>
-<option value="serif">雅致宋体 · Refined Songti</option>
-<option value="handwriting">手写温柔 · Warm Kaiti</option>
-<option value="rounded">柔和圆体 · Soft Rounded</option>
-<option value="wabi">日式和风 · Japanese Mincho</option>
-<option value="korean">韩系感性 · Korean Mood</option>
-<option value="editorial">杂志画报 · Editorial Chic</option>
-<option value="poem">空灵诗集 · Poetic Feather</option>
-<option value="typewriter">复古打字机 · Vintage Type</option>
-<option value="calligraphy">墨香行云 · Ink Calligraphy</option>
-<option value="diary">手账随笔 · Journal Doodle</option>
-<option value="caps">标题海报 · Bold Impact</option>
-<option value="classical">宣纸古籍 · Classical Antique</option>
-</select>
-<div aria-label="字体风格快速选择" class="font-style-chips" id="fontStyleChips" role="radiogroup">
-<button class="font-chip active" data-text-style="modern" type="button"><span class="chip-sample" style="font-family: -apple-system, sans-serif;">现代简约</span><small>无衬线</small></button>
-<button class="font-chip" data-text-style="serif" type="button"><span class="chip-sample" style="font-family: 'Songti SC', 'Noto Serif SC', serif;">雅致宋体</span><small>文艺</small></button>
-<button class="font-chip" data-text-style="handwriting" type="button"><span class="chip-sample" style="font-family: 'STKaiti', cursive;">手写温柔</span><small>楷书</small></button>
-<button class="font-chip" data-text-style="rounded" type="button"><span class="chip-sample" style="font-family: 'Hiragino Maru Gothic ProN', sans-serif;">柔和圆体</span><small>甜润</small></button>
-<button class="font-chip" data-text-style="wabi" type="button"><span class="chip-sample" style="font-family: 'Yu Mincho', 'Noto Serif JP', serif;">日式和风</span><small>明朝</small></button>
-<button class="font-chip" data-text-style="korean" type="button"><span class="chip-sample" style="font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', sans-serif;">韩系感性</span><small>画报</small></button>
-<button class="font-chip" data-text-style="editorial" type="button"><span class="chip-sample" style="font-family: Didot, 'Songti SC', serif; font-weight: 600;">杂志画报</span><small>大片</small></button>
-<button class="font-chip" data-text-style="poem" type="button"><span class="chip-sample" style="font-family: 'Songti SC', serif; font-weight: 300;">空灵诗集</span><small>留白</small></button>
-<button class="font-chip" data-text-style="typewriter" type="button"><span class="chip-sample" style="font-family: 'Courier New', monospace;">复古打字</span><small>胶片</small></button>
-<button class="font-chip" data-text-style="calligraphy" type="button"><span class="chip-sample" style="font-family: 'STXingkai', 'STKaiti', cursive;">墨香行云</span><small>行楷</small></button>
-<button class="font-chip" data-text-style="diary" type="button"><span class="chip-sample" style="font-family: 'Chalkboard SE', cursive;">手账随笔</span><small>松弛</small></button>
-<button class="font-chip" data-text-style="caps" type="button"><span class="chip-sample" style="font-family: Impact, sans-serif; letter-spacing: 1px;">标题海报</span><small>粗黑</small></button>
-<button class="font-chip" data-text-style="classical" type="button"><span class="chip-sample" style="font-family: 'STSong', serif; font-weight: 600;">宣纸古籍</span><small>古朴</small></button>
-</div>
-<div class="caption-header"><label class="field-label" for="caption">本页寄语</label><div class="caption-ai-actions"><button class="tag-button primary-tag" id="translateToggleBtn" title="展开翻译与多语言工具" type="button">✨ 智能翻译</button><button aria-label="配置通用大模型接口" class="tag-button icon-tag" id="openAiSettingsBtn" title="配置通用大模型接口" type="button">⚙️</button></div></div>
-<textarea id="caption" maxlength="90" placeholder="例如：把平凡的日子，过成值得珍藏的瞬间。" rows="2"></textarea>
-<div class="ai-translate-box" id="aiTranslateBox">
-<div class="translate-bar-top"><span class="translate-kicker">✨ AI 翻译与多语言对照</span><div class="translate-mode-select"><label for="translateMode">模式</label><select id="translateMode"><option value="replace">替换寄语</option><option value="bilingual">双语对照</option></select></div></div>
-<div class="translate-targets"><span class="target-title">目标语言：</span><div class="target-chips" id="targetLangChips"><button class="target-chip" data-target-lang="zh" type="button">🇨🇳 中文</button><button class="target-chip active" data-target-lang="ja" type="button">🇯🇵 日本語</button><button class="target-chip" data-target-lang="ko" type="button">🇰🇷 한국어</button><button class="target-chip" data-target-lang="en" type="button">🇬🇧 English</button></div></div>
-<div class="translate-actions"><button class="button compact primary" id="doTranslateBtn" type="button">✨ 翻译当前页</button><button class="button compact quiet" id="randomInspirationBtn" title="换一句应季温馨日历寄语" type="button">🎲 灵感寄语</button><button class="button compact quiet" id="doBatchTranslateBtn" type="button">全册翻译</button></div>
-<div class="translate-status hidden" id="translateStatus"></div>
-</div>
-</section>
-<section class="panel-section" data-mobile-group="layout" id="calendarPanel"><div class="section-title"><h4>多语言与日历</h4><span class="tiny-label">LANGUAGES</span></div>
-<label class="check repeat-check"><input checked="" id="showLangSwitch" type="checkbox"/>显示中日韩多语言切换</label>
-<div class="form-row two" id="calLangSettingsRow"><label>日历语言<select id="calLang"><option value="zh">中文 (Chinese)</option><option value="ja">日本語 (Japanese)</option><option value="ko">한국어 (Korean)</option><option value="en">English (英文)</option></select></label><label>双语月名<select id="bilingualMonthStyle"><option value="sub">英文/和风月名</option><option value="none">仅主语言</option></select></label></div>
-<div class="hidden" id="eventFields"><label class="field-label" for="eventTitle">纪念日名称</label><input enterkeyhint="done" id="eventTitle" maxlength="28" placeholder="例如：我们的纪念日" type="text"/><label class="field-label" for="eventDate">最初的日期（公历）</label><input id="eventDate" max="2100-12-31" min="1900-01-01" type="date"/><label class="check repeat-check"><input checked="" id="eventRepeat" type="checkbox"/>每年纪念，并标记在对应月历中</label><label class="field-label" for="eventMarkStyle">特殊日期标记</label><select id="eventMarkStyle"><option value="sketch">红圈手写风</option><option value="filled">强调圆点</option></select><p class="hint" id="eventDateNote"></p><button class="text-button danger" id="deleteEvent">删除这张纪念日页</button></div><label class="field-label" for="weekStart">每周起始日 · 全册</label><select id="weekStart"><option value="1">星期一</option><option value="0">星期日</option></select><label class="check repeat-check"><input checked="" id="showLunar" type="checkbox"/>显示中国农历</label><label class="check repeat-check"><input checked="" id="showHolidays" type="checkbox"/>显示常见节假日</label><div class="field-label">强调色 · 全册</div><div class="swatches" id="accentChoices"></div></section>
-<div class="inspector-note">照片仅在本机处理。支持中日韩多语言排版；农历及节假日为辅助标注；拼图采用自动居中裁切。</div>
-</aside>
-</main><nav aria-label="手机编辑工具栏" class="mobile-dock mobile-only"><button aria-pressed="false" data-mobile-tab="pages" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="16" x="4" y="5"></rect><path d="M8 3v4m8-4v4M4 11h16"></path></svg><span>月份</span></button><button aria-pressed="false" data-mobile-tab="library" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><circle cx="8" cy="9" r="1.5"></circle><path d="m4 18 6-6 4 4 3-3 4 5"></path></svg><span>照片</span></button><button aria-pressed="false" data-mobile-tab="compose" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M5 3v13a3 3 0 0 0 3 3h13M3 5h13a3 3 0 0 1 3 3v13"></path></svg><span>编辑</span></button><button aria-pressed="false" data-mobile-tab="tone" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"></path></svg><span>风格</span></button><button aria-pressed="false" data-mobile-tab="layout" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M14 4v16M3 13h11"></path></svg><span>版式</span></button></nav>
-<input accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" class="hidden" id="photoInput" multiple="" type="file"/>
-<input accept=".json,.yearframe" class="hidden" id="projectInput" type="file"/>
-<dialog class="modal" id="exportDialog"><form class="modal-header" method="dialog"><div><p class="eyebrow">READY FOR REAL LIFE</p><h2>把这一年，印在手心。</h2></div><button aria-label="关闭" class="icon-button" id="closeExport">×</button></form><div class="modal-body"><div class="export-spec"><span class="spec-icon">▯</span><div><strong id="exportSize">4 × 6 英寸 · 101.6 × 152.4 mm</strong><p id="exportPixels">1200 × 1800 px · 300 PPI</p></div><span class="tag">sRGB</span></div><div class="form-row"><label>导出范围<select id="exportScope"><option value="all">全册月历＋纪念日（ZIP）</option><option value="current">仅当前页（单张图片）</option><option value="ready">仅照片齐全页面（ZIP）</option></select></label></div><div class="form-row two"><label>文件格式<select id="exportFormat"><option value="jpeg">JPEG · 高质量（96%）</option><option value="png">PNG · 无损</option></select></label><label>输出分辨率<select id="exportPpi"><option value="300">300 PPI · 标准照片打印</option><option value="600">600 PPI · 大文件</option></select></label></div><div class="export-check" id="exportCheck"></div><label class="check export-placeholder"><input id="allowEmpty" type="checkbox"/>允许未完成页导出（含空白格或占位图）</label><div class="print-note"><strong>打印前，留意这三件事</strong><p>选择实际使用的 4×6 英寸相纸、正确方向和纸张类型；检查驱动中的缩放设置。无边距打印可能轻微裁切，重要内容请留在安全线内。高像素输出不会修复低清原图。</p><p>程序写入打印密度信息；JPEG 标注 JFIF 密度，PNG 写入 pHYs 与 sRGB 信息。真实色彩仍受屏幕、打印机、墨水和相纸影响。</p></div><progress class="hidden" id="exportProgress" max="100" value="0"></progress><p id="exportStatus" role="status"></p></div><div class="modal-footer"><button class="button quiet" id="cancelExport">关闭</button><button class="button primary" id="startExport">生成并导出</button></div></dialog>
-<dialog class="modal help-modal" id="helpDialog"><form class="modal-header" method="dialog"><div><p class="eyebrow">A LITTLE GUIDE</p><h2>从照片，到值得珍藏的日历。</h2></div><button aria-label="关闭" class="icon-button">×</button></form><div class="modal-body help-content"><h3>手机端 / 从底部工具栏开始</h3><p>月份：选择年份、方向、月份及独立纪念日。照片：从相册导入、批量放入月历或手动调整素材顺序。编辑：照片裁切、旋转、拼图。风格：调色预设与精细调整。版式：排版、寄语、纪念日期与农历设置。点击「完成」收起面板查看大图；「展开」可查看更多设置。横屏时工具面板移到右侧。</p><h3>手机端 / 保存到设备</h3><p>导出后点击「保存文件」；单张图片也可长按预览或点「打开原图」使用浏览器的保存功能。系统分享仅在设备与 HTTPS 等安全环境支持时出现；网页不会未经确认写入你的系统相册。全册为 ZIP 文件，需要解压后查看图片。不要用网页截图替代原图打印。</p><h3>手机端 / 访问网页</h3><p>建议把 index.html 部署到 HTTPS 静态站点，在手机浏览器中访问网址。源码包提供 --lan 本地预览启动方式，手机与电脑需连接同一 Wi-Fi。手机的文件预览器与聊天应用内置浏览器可能不完整运行本地 HTML，应使用系统浏览器访问网页网址。图片仍由本机浏览器处理，不需要上传服务器。</p><h3>01 / 选择年份与照片</h3><p>左侧切换年份，自动生成 12 个月。点击当前页的照片框上传；一次选多张时，单图页会使用首张，拼图页会按张数自动组成拼图，其余进入素材库。素材库支持「批量导图到月历（导入即排入）」和「按导入顺序重排 12 个月」，也保留按文件名顺序补空白页。日历支持显示中日韩多语言、中国农历与常见节假日。</p><h3>02 / 调整每一页</h3><p>拖动照片取景、滚轮缩放、旋转或校正地平线。九宫格、黄金分割线和 3 mm 打印安全线仅在预览显示。现已扩充至 13 种中日韩文艺字体风格，以及 OpenAI 兼容智能翻译，随时随地将寄语翻译为地道温暖的中、日、韩、英多语言或双语诗句。Ctrl/⌘ Z 撤销，Ctrl/⌘ Shift Z 重做。</p><h3>03 / 给纪念日单独一页</h3><p>点左侧「＋」添加生日、相遇日或其他纪念日。每张纪念日页有独立照片、日期、寄语、文字风格和特殊标记样式。开启每年纪念后，日期按所选日历年份显示，并在月历高亮；可选择红圈手写风或强调圆点。2 月 29 日在平年不移到其他日期，保留纪念页并显示说明。</p><h3>04 / 导出与打印</h3><p>默认 300 PPI，竖版 1200×1800 像素，横版 1800×1200 像素。单页可导出 JPEG / PNG，全册导出包含所有独立图片的 ZIP。无照片页面默认不能导出，可明确勾选示意导出。低清提醒基于当前裁剪后的有效分辨率，而不是原图总像素。</p><h3>保留你的作品</h3><p>自动保存尝试使用此浏览器的 IndexedDB；隐私模式、容量限制或直接打开本地文件时可能不可用，请以页面状态为准。请定期点「保存项目」，导出包含照片与编辑参数的 JSON 文件。「打开项目」可继续编辑。项目文件可能很大，也包含私人照片，请妥善保管。</p><h3>兼容性与边界</h3><p>照片在本机浏览器中处理，无第三方云端存储或账号绑定。OpenAI 兼容翻译密钥仅存放在当前浏览器本地 localStorage 中，直接由浏览器与接口通信。不同系统中文字形可能略有差异。这里是浏览器应用，不是已上架的 iOS / 安卓安装包。</p><p>风格均为独立近似设计，无法保证复现特定相机、镜头或胶片。首次打印建议先试印一张；参考线和 300 PPI 标签不能代替打印机、纸张与色彩校准。</p></div></dialog>
+    <header class="app-header">
+        <a aria-label="岁映首页" class="brand" href="#"><span class="brand-icon">◫</span><span>岁映
+                <small>YEARFRAME</small></span><span class="brand-divider"></span><span class="brand-subtitle">温存岁月 ·
+                手作相册日历</span></a>
+        <div class="header-actions"><span class="save-state" id="saveState">仅在本机处理</span><button class="text-button"
+                id="helpBtn">使用说明</button><button class="text-button" id="aiConfigHeaderBtn" title="配置通用大模型接口">AI
+                设置</button><button class="button quiet" id="newProject">新建</button><button class="button quiet"
+                id="openProject">打开项目</button><button class="button quiet" id="saveProject">保存项目</button><button
+                class="button primary" id="exportBtn">导出作品</button><button aria-haspopup="dialog" aria-label="项目与使用说明"
+                class="icon-button mobile-only" id="mobileMenuBtn" type="button">•••</button></div>
+    </header>
+    <main class="workspace">
+        <aside class="sidebar">
+            <div class="mobile-sheet-heading mobile-only">
+                <div><span class="sheet-kicker">YOUR YEAR</span><strong id="mobileSidebarTitle">月份与纪念日</strong></div>
+                <div class="sheet-actions"><button aria-label="展开编辑面板" aria-pressed="false" data-sheet-expand=""
+                        type="button">展开</button><button aria-label="收起面板" data-sheet-close="" type="button">完成</button>
+                </div>
+            </div>
+            <div class="project-heading">
+                <p class="eyebrow">YOUR YEAR, YOUR STORIES</p>
+                <h1>把日子，留成照片。</h1>
+                <p class="subtext">十二个月，以及不想忘记的每一天。</p>
+            </div>
+            <div class="global-settings"><label class="field-label" for="yearInput">日历年份</label>
+                <div class="year-control"><button aria-label="上一年" id="prevYear">−</button><input aria-label="日历年份"
+                        enterkeyhint="done" id="yearInput" inputmode="numeric" max="2100" min="1900" type="number"
+                        value="2026" /><button aria-label="下一年" id="nextYear">＋</button></div>
+                <div class="segmented orientation"><button class="active" data-orientation="portrait">▯ 竖版
+                        4×6</button><button data-orientation="landscape">▭ 横版 6×4</button></div>
+            </div>
+            <div class="side-tabs" role="tablist"><button aria-selected="true" class="active" id="pagesTab"
+                    role="tab">页面 <span id="pageCount">12</span></button><button aria-selected="false" id="photosTab"
+                    role="tab">照片 <span id="photoCount">0</span></button></div>
+            <div class="side-scroll" id="pagePanel">
+                <div class="section-heading"><span>十二个月</span><span class="muted">12 PAGES</span></div>
+                <div class="page-grid" id="monthPages"></div>
+                <div class="section-heading event-heading"><span>特别纪念日 <small id="eventCount">0</small></span><button
+                        aria-label="添加纪念日" class="plus-button" id="addEvent">＋</button></div>
+                <div class="event-list" id="eventPages"></div><button class="add-event-empty" id="addEventEmpty">＋
+                    为特别的一天，单独留一页</button>
+            </div>
+            <div class="side-scroll hidden" id="photoPanel"><button class="button full upload-lib" id="importPhotos">＋
+                    导入照片到素材库</button><button class="button quiet full" id="batchAssign">批量导入并排入月历</button><button
+                    class="text-button full" id="batchApplyImportOrder">按素材顺序重排月历</button><button
+                    class="text-button full" id="autoAssign">按文件名顺序填充空白月历页</button>
+                <p class="hint">顺序以手机相册/文件选择器返回的列表为准，并非保证点选先后顺序。素材可用前移/后移按钮调整；重排前会询问是否覆盖。</p>
+                <div class="photo-library" id="photoLibrary"></div>
+            </div>
+            <div class="sidebar-bottom"><span class="privacy-dot"></span>本地制作 · 无账号 · 不上传照片<br /><small
+                    id="readiness">已添加照片 0 / 12 页</small></div>
+        </aside>
+        <section class="editor">
+            <div class="editor-top">
+                <div><span class="eyebrow" id="pageKicker">MONTHLY CALENDAR</span>
+                    <h2 id="currentTitle">一月 <span>/ January</span></h2>
+                </div>
+                <div class="lang-switch-wrap" id="editorLangSwitch" title="切换日历多语言显示">
+                    <div aria-label="日历多语言切换" class="segmented mini lang-segmented" role="group"><button class="active"
+                            data-cal-lang="zh" type="button">中文</button><button data-cal-lang="ja"
+                            type="button">日本語</button><button data-cal-lang="ko" type="button">한국어</button><button
+                            data-cal-lang="en" type="button">EN</button></div>
+                </div>
+                <div class="editor-nav"><button aria-label="撤销" class="icon-button" id="undoBtn"
+                        title="撤销 Ctrl/⌘ Z">↶</button><button aria-label="重做" class="icon-button" id="redoBtn"
+                        title="重做 Ctrl/⌘ Shift Z">↷</button><i></i><button aria-label="上一页" class="icon-button"
+                        id="prevPage" title="上一页">‹</button><span id="pagePosition">01 / 12</span><button
+                        aria-label="下一页" class="icon-button" id="nextPage" title="下一页">›</button></div>
+            </div>
+            <div class="canvas-stage" id="canvasStage">
+                <div class="paper-wrap"><canvas aria-label="日历预览，单指拖动、双指缩放单张照片；拼图使用自动居中裁切" height="900" id="preview"
+                        role="img" tabindex="0" width="600"></canvas><span class="paper-size size-top"
+                        id="sizeTop">101.6 mm</span><span class="paper-size size-side" id="sizeSide">152.4 mm</span>
+                </div>
+            </div>
+            <div class="canvas-tools">
+                <div class="guide-group"><label for="gridMode">构图网格</label><select id="gridMode">
+                        <option value="thirds">九宫格</option>
+                        <option value="golden">黄金分割</option>
+                        <option value="fine">6×6 网格</option>
+                        <option value="off">关闭</option>
+                    </select><label class="check"><input checked="" id="safeGuide" type="checkbox" />3 mm 安全线</label>
+                </div><button aria-pressed="false" class="button compare" id="compareBtn">◐ 查看原图</button>
+            </div>
+            <div class="editor-footer"><span id="qualityStatus">上传照片后，可检查裁剪后的打印清晰度</span><span>辅助线不会出现在导出图片中</span><span
+                    class="mobile-only" id="touchHint">单指移动 · 双指缩放照片</span></div>
+        </section>
+        <aside class="inspector">
+            <div class="inspector-heading">
+                <h3>创作面板</h3><span class="tag">6 寸照片</span>
+                <div class="sheet-actions mobile-only"><button aria-label="展开编辑面板" aria-pressed="false"
+                        data-sheet-expand="" type="button">展开</button><button aria-label="收起面板" data-sheet-close=""
+                        type="button">完成</button></div>
+            </div>
+            <section class="panel-section" data-mobile-group="compose" id="compositionPanel">
+                <div class="section-title">
+                    <h4>照片与构图</h4><button class="text-button" id="resetCrop">重置构图</button>
+                </div><button class="photo-drop" id="choosePhoto"><span class="upload-symbol">＋</span><span
+                        id="photoLabel">为这一页添加照片</span><small id="photoInfo">支持 JPG、PNG、WebP、HEIC
+                        照片</small></button><label class="field-label" for="mediaMode">图片模式</label><select
+                    id="mediaMode">
+                    <option value="single">单张照片</option>
+                    <option value="collage">拼图（最多九宫格）</option>
+                </select>
+                <div class="hidden" id="collageSettings">
+                    <div class="form-row two"><label>拼图张数<select id="collageCount">
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                                <option>9</option>
+                            </select></label><label>拼图风格<select id="collageStyle">
+                                <option value="clean">极简拼贴</option>
+                                <option value="polaroid">拍立得</option>
+                                <option value="scrapbook">手账纸感</option>
+                                <option value="editorial">杂志版式</option>
+                                <option value="film">胶片联络</option>
+                                <option value="pastel">奶油糖纸</option>
+                            </select></label></div><button class="text-button full" id="fillCollage">按导入顺序填充拼图</button>
+                    <p class="hint">拼图支持 2–9 张。当前版本自动居中裁切每张素材，不提供逐格单独拖拽。</p>
+                </div>
+                <div class="photo-actions"><button class="button compact" id="rotateLeft" title="逆时针旋转90°">↶
+                        90°</button><button class="button compact" id="rotateRight" title="顺时针旋转90°">↷
+                        90°</button><button class="button compact" id="flipPhoto" title="水平镜像">⇆ 镜像</button><button
+                        class="button compact" id="centerPhoto">居中</button></div>
+                <div class="range-field"><label for="zoom">缩放 <output id="zoomValue">100%</output></label><input
+                        data-edit="zoom" id="zoom" max="4" min="1" step="0.01" type="range" /></div>
+                <div class="range-field"><label for="straighten">水平校正 <output
+                            id="straightenValue">0°</output></label><input data-edit="straighten" id="straighten"
+                        max="30" min="-30" step="0.1" type="range" /></div>
+                <p class="hint">单图模式支持在照片上拖动取景、滚轮缩放。拼图模式下可直接选择多张图自动排版。</p>
+            </section>
+            <section class="panel-section" data-mobile-group="tone" id="stylePanel">
+                <div class="section-title">
+                    <h4>照片风格</h4><span class="tiny-label">COLOR STORIES</span>
+                </div>
+                <div aria-label="筛选照片风格" class="style-filters"><button aria-pressed="true" class="active"
+                        data-style-filter="all" type="button">全部 21</button><button aria-pressed="false"
+                        data-style-filter="camera" type="button">相机取向</button><button aria-pressed="false"
+                        data-style-filter="creative" type="button">创意色彩</button></div>
+                <div class="presets" id="presets"></div>
+                <div class="range-field"><label for="strength">风格强度 <output
+                            id="strengthValue">100%</output></label><input data-edit="strength" id="strength" max="100"
+                        min="0" step="1" type="range" /></div><button class="text-button full"
+                    id="applyStyleAll">将此风格应用到所有页面 ↗</button>
+                <p class="hint brand-note">1 款原生 + 20 款调色。均为独立近似风格，非官方算法或授权 LUT。</p>
+            </section>
+            <details class="panel-section" data-mobile-group="tone" id="tonePanel">
+                <summary>精细调色 <span>EXPOSURE &amp; TONE</span></summary>
+                <div id="adjustments"></div><button class="text-button full" id="resetTone">重置调色（保留构图）</button>
+            </details>
+            <section class="panel-section" data-mobile-group="layout" id="layoutPanel">
+                <div class="section-title">
+                    <h4>版式与文字</h4><button class="text-button" id="applyLayoutAll">应用全册</button>
+                </div>
+                <div class="layout-choices"><button class="layout-choice active" data-template="minimal"><span
+                            class="layout-mini mini-minimal"></span>挚简留白</button><button class="layout-choice"
+                        data-template="film"><span class="layout-mini mini-film"></span>胶片边框</button><button
+                        class="layout-choice" data-template="full"><span
+                            class="layout-mini mini-full"></span>满版叠印</button><button class="layout-choice"
+                        data-template="split"><span class="layout-mini mini-split"></span>分栏叙事</button><button
+                        class="layout-choice" data-template="postcard"><span
+                            class="layout-mini mini-postcard"></span>明信片框</button></div>
+                <div class="range-field" id="overlaySettings"><label for="overlayOpacity">叠印遮罩浓度 <output
+                            id="overlayOpacityValue">72%</output></label><input id="overlayOpacity" max="100" min="0"
+                        step="1" type="range" /></div>
+                <div class="style-field-head"><label class="field-label" for="textStyle">字体风格</label><span
+                        class="style-count-tag" id="textStyleCountTag">13 款风格</span></div>
+                <select class="hidden" id="textStyle">
+                    <option value="modern">现代简约 · Clean Sans</option>
+                    <option value="serif">雅致宋体 · Refined Songti</option>
+                    <option value="handwriting">手写温柔 · Warm Kaiti</option>
+                    <option value="rounded">柔和圆体 · Soft Rounded</option>
+                    <option value="wabi">日式和风 · Japanese Mincho</option>
+                    <option value="korean">韩系感性 · Korean Mood</option>
+                    <option value="editorial">杂志画报 · Editorial Chic</option>
+                    <option value="poem">空灵诗集 · Poetic Feather</option>
+                    <option value="typewriter">复古打字机 · Vintage Type</option>
+                    <option value="calligraphy">墨香行云 · Ink Calligraphy</option>
+                    <option value="diary">手账随笔 · Journal Doodle</option>
+                    <option value="caps">标题海报 · Bold Impact</option>
+                    <option value="classical">宣纸古籍 · Classical Antique</option>
+                </select>
+                <div aria-label="字体风格快速选择" class="font-style-chips" id="fontStyleChips" role="radiogroup">
+                    <button class="font-chip active" data-text-style="modern" type="button"><span class="chip-sample"
+                            style="font-family: -apple-system, sans-serif;">现代简约</span><small>无衬线</small></button>
+                    <button class="font-chip" data-text-style="serif" type="button"><span class="chip-sample"
+                            style="font-family: 'Songti SC', 'Noto Serif SC', serif;">雅致宋体</span><small>文艺</small></button>
+                    <button class="font-chip" data-text-style="handwriting" type="button"><span class="chip-sample"
+                            style="font-family: 'STKaiti', cursive;">手写温柔</span><small>楷书</small></button>
+                    <button class="font-chip" data-text-style="rounded" type="button"><span class="chip-sample"
+                            style="font-family: 'Hiragino Maru Gothic ProN', sans-serif;">柔和圆体</span><small>甜润</small></button>
+                    <button class="font-chip" data-text-style="wabi" type="button"><span class="chip-sample"
+                            style="font-family: 'Yu Mincho', 'Noto Serif JP', serif;">日式和风</span><small>明朝</small></button>
+                    <button class="font-chip" data-text-style="korean" type="button"><span class="chip-sample"
+                            style="font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', sans-serif;">韩系感性</span><small>画报</small></button>
+                    <button class="font-chip" data-text-style="editorial" type="button"><span class="chip-sample"
+                            style="font-family: Didot, 'Songti SC', serif; font-weight: 600;">杂志画报</span><small>大片</small></button>
+                    <button class="font-chip" data-text-style="poem" type="button"><span class="chip-sample"
+                            style="font-family: 'Songti SC', serif; font-weight: 300;">空灵诗集</span><small>留白</small></button>
+                    <button class="font-chip" data-text-style="typewriter" type="button"><span class="chip-sample"
+                            style="font-family: 'Courier New', monospace;">复古打字</span><small>胶片</small></button>
+                    <button class="font-chip" data-text-style="calligraphy" type="button"><span class="chip-sample"
+                            style="font-family: 'STXingkai', 'STKaiti', cursive;">墨香行云</span><small>行楷</small></button>
+                    <button class="font-chip" data-text-style="diary" type="button"><span class="chip-sample"
+                            style="font-family: 'Chalkboard SE', cursive;">手账随笔</span><small>松弛</small></button>
+                    <button class="font-chip" data-text-style="caps" type="button"><span class="chip-sample"
+                            style="font-family: Impact, sans-serif; letter-spacing: 1px;">标题海报</span><small>粗黑</small></button>
+                    <button class="font-chip" data-text-style="classical" type="button"><span class="chip-sample"
+                            style="font-family: 'STSong', serif; font-weight: 600;">宣纸古籍</span><small>古朴</small></button>
+                </div>
+                <div class="caption-header"><label class="field-label" for="caption">本页寄语</label>
+                    <div class="caption-ai-actions"><button class="tag-button primary-tag" id="translateToggleBtn"
+                            title="展开翻译与多语言工具" type="button">✨ 智能翻译</button><button aria-label="配置通用大模型接口"
+                            class="tag-button icon-tag" id="openAiSettingsBtn" title="配置通用大模型接口"
+                            type="button">⚙️</button></div>
+                </div>
+                <textarea id="caption" maxlength="90" placeholder="例如：把平凡的日子，过成值得珍藏的瞬间。" rows="2"></textarea>
+                <div class="ai-translate-box" id="aiTranslateBox">
+                    <div class="translate-bar-top"><span class="translate-kicker">✨ AI 翻译与多语言对照</span>
+                        <div class="translate-mode-select"><label for="translateMode">模式</label><select
+                                id="translateMode">
+                                <option value="replace">替换寄语</option>
+                                <option value="bilingual">双语对照</option>
+                            </select></div>
+                    </div>
+                    <div class="translate-targets"><span class="target-title">目标语言：</span>
+                        <div class="target-chips" id="targetLangChips"><button class="target-chip" data-target-lang="zh"
+                                type="button">🇨🇳 中文</button><button class="target-chip active" data-target-lang="ja"
+                                type="button">🇯🇵 日本語</button><button class="target-chip" data-target-lang="ko"
+                                type="button">🇰🇷 한국어</button><button class="target-chip" data-target-lang="en"
+                                type="button">🇬🇧 English</button></div>
+                    </div>
+                    <div class="translate-actions"><button class="button compact primary" id="doTranslateBtn"
+                            type="button">✨ 翻译当前页</button><button class="button compact quiet" id="randomInspirationBtn"
+                            title="换一句应季温馨日历寄语" type="button">🎲 灵感寄语</button><button class="button compact quiet"
+                            id="doBatchTranslateBtn" type="button">全册翻译</button></div>
+                    <div class="translate-status hidden" id="translateStatus"></div>
+                </div>
+            </section>
+            <section class="panel-section" data-mobile-group="layout" id="calendarPanel">
+                <div class="section-title">
+                    <h4>多语言与日历</h4><span class="tiny-label">LANGUAGES</span>
+                </div>
+                <label class="check repeat-check"><input checked="" id="showLangSwitch"
+                        type="checkbox" />显示中日韩多语言切换</label>
+                <div class="form-row two" id="calLangSettingsRow"><label>日历语言<select id="calLang">
+                            <option value="zh">中文 (Chinese)</option>
+                            <option value="ja">日本語 (Japanese)</option>
+                            <option value="ko">한국어 (Korean)</option>
+                            <option value="en">English (英文)</option>
+                        </select></label><label>双语月名<select id="bilingualMonthStyle">
+                            <option value="sub">英文/和风月名</option>
+                            <option value="none">仅主语言</option>
+                        </select></label></div>
+                <div class="hidden" id="eventFields"><label class="field-label" for="eventTitle">纪念日名称</label><input
+                        enterkeyhint="done" id="eventTitle" maxlength="28" placeholder="例如：我们的纪念日" type="text" /><label
+                        class="field-label" for="eventDate">最初的日期（公历）</label><input id="eventDate" max="2100-12-31"
+                        min="1900-01-01" type="date" /><label class="check repeat-check"><input checked=""
+                            id="eventRepeat" type="checkbox" />每年纪念，并标记在对应月历中</label><label class="field-label"
+                        for="eventMarkStyle">特殊日期标记</label><select id="eventMarkStyle">
+                        <option value="sketch">红圈手写风</option>
+                        <option value="filled">强调圆点</option>
+                    </select>
+                    <p class="hint" id="eventDateNote"></p><button class="text-button danger"
+                        id="deleteEvent">删除这张纪念日页</button>
+                </div><label class="field-label" for="weekStart">每周起始日 · 全册</label><select id="weekStart">
+                    <option value="1">星期一</option>
+                    <option value="0">星期日</option>
+                </select><label class="check repeat-check"><input checked="" id="showLunar"
+                        type="checkbox" />显示中国农历</label><label class="check repeat-check"><input checked=""
+                        id="showHolidays" type="checkbox" />显示常见节假日</label>
+                <div class="field-label">强调色 · 全册</div>
+                <div class="swatches" id="accentChoices"></div>
+            </section>
+            <div class="inspector-note">照片仅在本机处理。支持中日韩多语言排版；农历及节假日为辅助标注；拼图采用自动居中裁切。</div>
+        </aside>
+    </main>
+    <nav aria-label="手机编辑工具栏" class="mobile-dock mobile-only"><button aria-pressed="false" data-mobile-tab="pages"
+            type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+                <rect height="16" rx="3" width="16" x="4" y="5"></rect>
+                <path d="M8 3v4m8-4v4M4 11h16"></path>
+            </svg><span>月份</span></button><button aria-pressed="false" data-mobile-tab="library" type="button"><svg
+                aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="1.6" viewbox="0 0 24 24">
+                <rect height="16" rx="3" width="18" x="3" y="4"></rect>
+                <circle cx="8" cy="9" r="1.5"></circle>
+                <path d="m4 18 6-6 4 4 3-3 4 5"></path>
+            </svg><span>照片</span></button><button aria-pressed="false" data-mobile-tab="compose" type="button"><svg
+                aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="1.6" viewbox="0 0 24 24">
+                <path d="M5 3v13a3 3 0 0 0 3 3h13M3 5h13a3 3 0 0 1 3 3v13"></path>
+            </svg><span>编辑</span></button><button aria-pressed="false" data-mobile-tab="tone" type="button"><svg
+                aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="1.6" viewbox="0 0 24 24">
+                <path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"></path>
+            </svg><span>风格</span></button><button aria-pressed="false" data-mobile-tab="layout" type="button"><svg
+                aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="1.6" viewbox="0 0 24 24">
+                <rect height="16" rx="2" width="18" x="3" y="4"></rect>
+                <path d="M14 4v16M3 13h11"></path>
+            </svg><span>版式</span></button></nav>
+    <input accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+        class="hidden" id="photoInput" multiple="" type="file" />
+    <input accept=".json,.yearframe" class="hidden" id="projectInput" type="file" />
+    <dialog class="modal" id="exportDialog">
+        <form class="modal-header" method="dialog">
+            <div>
+                <p class="eyebrow">READY FOR REAL LIFE</p>
+                <h2>把这一年，印在手心。</h2>
+            </div><button aria-label="关闭" class="icon-button" id="closeExport">×</button>
+        </form>
+        <div class="modal-body">
+            <div class="export-spec"><span class="spec-icon">▯</span>
+                <div><strong id="exportSize">4 × 6 英寸 · 101.6 × 152.4 mm</strong>
+                    <p id="exportPixels">1200 × 1800 px · 300 PPI</p>
+                </div><span class="tag">sRGB</span>
+            </div>
+            <div class="form-row"><label>导出范围<select id="exportScope">
+                        <option value="all">全册月历＋纪念日（ZIP）</option>
+                        <option value="current">仅当前页（单张图片）</option>
+                        <option value="ready">仅照片齐全页面（ZIP）</option>
+                    </select></label></div>
+            <div class="form-row two"><label>文件格式<select id="exportFormat">
+                        <option value="jpeg">JPEG · 高质量（96%）</option>
+                        <option value="png">PNG · 无损</option>
+                    </select></label><label>输出分辨率<select id="exportPpi">
+                        <option value="300">300 PPI · 标准照片打印</option>
+                        <option value="600">600 PPI · 大文件</option>
+                    </select></label></div>
+            <div class="export-check" id="exportCheck"></div><label class="check export-placeholder"><input
+                    id="allowEmpty" type="checkbox" />允许未完成页导出（含空白格或占位图）</label>
+            <div class="print-note"><strong>打印前，留意这三件事</strong>
+                <p>选择实际使用的 4×6 英寸相纸、正确方向和纸张类型；检查驱动中的缩放设置。无边距打印可能轻微裁切，重要内容请留在安全线内。高像素输出不会修复低清原图。</p>
+                <p>程序写入打印密度信息；JPEG 标注 JFIF 密度，PNG 写入 pHYs 与 sRGB 信息。真实色彩仍受屏幕、打印机、墨水和相纸影响。</p>
+            </div><progress class="hidden" id="exportProgress" max="100" value="0"></progress>
+            <p id="exportStatus" role="status"></p>
+        </div>
+        <div class="modal-footer"><button class="button quiet" id="cancelExport">关闭</button><button
+                class="button primary" id="startExport">生成并导出</button></div>
+    </dialog>
+    <dialog class="modal help-modal" id="helpDialog">
+        <form class="modal-header" method="dialog">
+            <div>
+                <p class="eyebrow">A LITTLE GUIDE</p>
+                <h2>从照片，到值得珍藏的日历。</h2>
+            </div><button aria-label="关闭" class="icon-button">×</button>
+        </form>
+        <div class="modal-body help-content">
+            <h3>手机端 / 从底部工具栏开始</h3>
+            <p>月份：选择年份、方向、月份及独立纪念日。照片：从相册导入、批量放入月历或手动调整素材顺序。编辑：照片裁切、旋转、拼图。风格：调色预设与精细调整。版式：排版、寄语、纪念日期与农历设置。点击「完成」收起面板查看大图；「展开」可查看更多设置。横屏时工具面板移到右侧。
+            </p>
+            <h3>手机端 / 保存到设备</h3>
+            <p>导出后点击「保存文件」；单张图片也可长按预览或点「打开原图」使用浏览器的保存功能。系统分享仅在设备与 HTTPS 等安全环境支持时出现；网页不会未经确认写入你的系统相册。全册为 ZIP
+                文件，需要解压后查看图片。不要用网页截图替代原图打印。</p>
+            <h3>手机端 / 访问网页</h3>
+            <p>建议把 index.html 部署到 HTTPS 静态站点，在手机浏览器中访问网址。源码包提供 --lan 本地预览启动方式，手机与电脑需连接同一
+                Wi-Fi。手机的文件预览器与聊天应用内置浏览器可能不完整运行本地 HTML，应使用系统浏览器访问网页网址。图片仍由本机浏览器处理，不需要上传服务器。</p>
+            <h3>01 / 选择年份与照片</h3>
+            <p>左侧切换年份，自动生成 12 个月。点击当前页的照片框上传；一次选多张时，单图页会使用首张，拼图页会按张数自动组成拼图，其余进入素材库。素材库支持「批量导图到月历（导入即排入）」和「按导入顺序重排 12
+                个月」，也保留按文件名顺序补空白页。日历支持显示中日韩多语言、中国农历与常见节假日。</p>
+            <h3>02 / 调整每一页</h3>
+            <p>拖动照片取景、滚轮缩放、旋转或校正地平线。九宫格、黄金分割线和 3 mm 打印安全线仅在预览显示。现已扩充至 13 种中日韩文艺字体风格，以及 OpenAI
+                兼容智能翻译，随时随地将寄语翻译为地道温暖的中、日、韩、英多语言或双语诗句。Ctrl/⌘ Z 撤销，Ctrl/⌘ Shift Z 重做。</p>
+            <h3>03 / 给纪念日单独一页</h3>
+            <p>点左侧「＋」添加生日、相遇日或其他纪念日。每张纪念日页有独立照片、日期、寄语、文字风格和特殊标记样式。开启每年纪念后，日期按所选日历年份显示，并在月历高亮；可选择红圈手写风或强调圆点。2 月 29
+                日在平年不移到其他日期，保留纪念页并显示说明。</p>
+            <h3>04 / 导出与打印</h3>
+            <p>默认 300 PPI，竖版 1200×1800 像素，横版 1800×1200 像素。单页可导出 JPEG / PNG，全册导出包含所有独立图片的
+                ZIP。无照片页面默认不能导出，可明确勾选示意导出。低清提醒基于当前裁剪后的有效分辨率，而不是原图总像素。</p>
+            <h3>保留你的作品</h3>
+            <p>自动保存尝试使用此浏览器的 IndexedDB；隐私模式、容量限制或直接打开本地文件时可能不可用，请以页面状态为准。请定期点「保存项目」，导出包含照片与编辑参数的 JSON
+                文件。「打开项目」可继续编辑。项目文件可能很大，也包含私人照片，请妥善保管。</p>
+            <h3>兼容性与边界</h3>
+            <p>照片在本机浏览器中处理，无第三方云端存储或账号绑定。OpenAI 兼容翻译密钥仅存放在当前浏览器本地 localStorage
+                中，直接由浏览器与接口通信。不同系统中文字形可能略有差异。这里是浏览器应用，不是已上架的 iOS / 安卓安装包。</p>
+            <p>风格均为独立近似设计，无法保证复现特定相机、镜头或胶片。首次打印建议先试印一张；参考线和 300 PPI 标签不能代替打印机、纸张与色彩校准。</p>
+        </div>
+    </dialog>
 
-<dialog aria-labelledby="mobileMenuTitle" class="modal mobile-menu-modal" id="mobileMenuDialog"><form class="modal-header" method="dialog"><div><p class="eyebrow">YEARFRAME / v4</p><h2 id="mobileMenuTitle">你的相册工作室</h2></div><button aria-label="关闭项目菜单" class="icon-button">×</button></form><div class="modal-body"><p class="save-summary" id="mobileSaveState">仅在本机处理</p><div class="menu-actions"><button data-forward="aiConfigHeaderBtn" type="button">AI 翻译与模型设置<span>配置通用 OpenAI 接口</span></button><button data-forward="saveProject" type="button">保存项目文件<span>含照片和编辑参数</span></button><button data-forward="openProject" type="button">打开已有项目<span>支持 v1 / v2 / v3 / v4</span></button><button data-forward="newProject" type="button">新建相册<span>先保存当前作品</span></button><button data-forward="helpBtn" type="button">使用与打印说明<span>手机访问、保存与相纸设置</span></button></div><p class="hint">项目含私人照片，请勿公开分享项目 JSON 文件。导出图片与项目备份是两种不同文件。</p></div></dialog>
+    <dialog aria-labelledby="mobileMenuTitle" class="modal mobile-menu-modal" id="mobileMenuDialog">
+        <form class="modal-header" method="dialog">
+            <div>
+                <p class="eyebrow">YEARFRAME / v4</p>
+                <h2 id="mobileMenuTitle">你的相册工作室</h2>
+            </div><button aria-label="关闭项目菜单" class="icon-button">×</button>
+        </form>
+        <div class="modal-body">
+            <p class="save-summary" id="mobileSaveState">仅在本机处理</p>
+            <div class="menu-actions"><button data-forward="aiConfigHeaderBtn" type="button">AI 翻译与模型设置<span>配置通用 OpenAI
+                        接口</span></button><button data-forward="saveProject"
+                    type="button">保存项目文件<span>含照片和编辑参数</span></button><button data-forward="openProject"
+                    type="button">打开已有项目<span>支持 v1 / v2 / v3 / v4</span></button><button data-forward="newProject"
+                    type="button">新建相册<span>先保存当前作品</span></button><button data-forward="helpBtn"
+                    type="button">使用与打印说明<span>手机访问、保存与相纸设置</span></button></div>
+            <p class="hint">项目含私人照片，请勿公开分享项目 JSON 文件。导出图片与项目备份是两种不同文件。</p>
+        </div>
+    </dialog>
 
-<dialog class="modal openai-modal" id="openaiDialog"><form class="modal-header" method="dialog"><div><p class="eyebrow">OPENAI COMPATIBLE API</p><h2>通用大模型接口 · 翻译与润色设置</h2></div><button aria-label="关闭设置窗口" class="icon-button" id="closeOpenaiDialog" type="button">×</button></form><div class="modal-body"><div class="api-intro-box"><div class="api-intro-icon">🌐</div><div><strong>接入通用 OpenAI 规范接口</strong><p>支持 OpenAI、DeepSeek、SiliconFlow 硅基流动、Moonshot 月之暗面、OpenRouter、本地 Ollama 等任何提供 <code>/chat/completions</code> 的服务商。用于相册寄语翻译与温馨诗集生成。</p></div></div><div class="form-row"><label class="field-label" for="apiPresetSelect">服务商快捷预设</label><select id="apiPresetSelect"><option value="custom">-- 自定义配置 --</option><option value="openai">OpenAI 官方 (api.openai.com)</option><option value="deepseek">DeepSeek 深度求索 (api.deepseek.com)</option><option value="siliconflow">SiliconFlow 硅基流动 (api.siliconflow.cn)</option><option value="moonshot">Moonshot 月之暗面 (api.moonshot.cn)</option><option value="openrouter">OpenRouter (openrouter.ai)</option><option value="ollama">本地 Ollama (localhost:11434)</option></select></div><div class="form-row"><label class="field-label" for="apiEndpoint">API 接口地址 (Base URL)</label><input autocomplete="off" id="apiEndpoint" placeholder="https://api.openai.com/v1" type="url"/><p class="hint">以 /v1 结尾（如 https://api.deepseek.com/v1），无需带 /chat/completions</p></div><div class="form-row"><label class="field-label" for="apiKey">API Key (密钥)</label><div class="key-input-wrap"><input autocomplete="off" id="apiKey" placeholder="sk-..." type="password"/><button class="icon-button-sm" id="toggleKeyVisibility" title="显示/隐藏密钥" type="button">👁</button></div><p class="hint">密钥仅存储在当前浏览器的本地缓存（localStorage）中，绝不上传到任何中间服务器或随项目导出。</p></div><div class="form-row two"><label class="field-label" for="apiModel">模型名称 (Model)<input id="apiModel" placeholder="gpt-4o-mini" type="text"/></label><label class="field-label" for="apiTemp">温度 (Temperature)<input id="apiTemp" max="2" min="0" step="0.1" type="number" value="0.7"/></label></div><div class="form-row"><label class="field-label" for="apiPrompt">翻译系统提示词 (System Prompt)</label><textarea id="apiPrompt" placeholder="翻译提示词..." rows="3"></textarea></div><div class="api-test-bar"><button class="button quiet" id="testApiBtn" type="button">测试接口连通性</button><span class="api-test-result" id="apiTestResult"></span></div></div><div class="modal-footer"><button class="button quiet" id="cancelOpenaiBtn" type="button">取消</button><button class="button primary" id="saveOpenaiBtn" type="button">保存设置</button></div></dialog>
-<dialog aria-labelledby="deliveryTitle" class="modal delivery-modal" id="deliveryDialog"><form class="modal-header" method="dialog"><div><p class="eyebrow">READY TO KEEP</p><h2 id="deliveryTitle">文件已生成</h2></div><button aria-label="关闭文件保存窗口" class="icon-button">×</button></form><div class="modal-body"><p class="delivery-name" id="deliveryName"></p><p class="hint" id="deliveryMeta"></p><img alt="已生成的打印原图" class="hidden" id="deliveryImage"/><p class="hint" id="deliveryHint"></p><p id="deliveryStatus" role="status"></p></div><div class="modal-footer delivery-actions"><a class="button primary" download="" id="deliveryDownload">保存文件</a><button class="button hidden" id="deliveryShare" type="button">系统分享</button><a class="button hidden" id="deliveryOpen" rel="noopener" target="_blank">打开原图</a></div></dialog>
-<div aria-live="polite" id="toast" role="status"></div>
-<script>/*__SCRIPT__*/</script>
+    <dialog class="modal openai-modal" id="openaiDialog">
+        <form class="modal-header" method="dialog">
+            <div>
+                <p class="eyebrow">OPENAI COMPATIBLE API</p>
+                <h2>通用大模型接口 · 翻译与润色设置</h2>
+            </div><button aria-label="关闭设置窗口" class="icon-button" id="closeOpenaiDialog" type="button">×</button>
+        </form>
+        <div class="modal-body">
+            <div class="api-intro-box">
+                <div class="api-intro-icon">🌐</div>
+                <div><strong>接入通用 OpenAI 规范接口</strong>
+                    <p>支持 OpenAI、DeepSeek、SiliconFlow 硅基流动、Moonshot 月之暗面、OpenRouter、本地 Ollama 等任何提供
+                        <code>/chat/completions</code> 的服务商。用于相册寄语翻译与温馨诗集生成。
+                    </p>
+                </div>
+            </div>
+            <div class="form-row"><label class="field-label" for="apiPresetSelect">服务商快捷预设</label><select
+                    id="apiPresetSelect">
+                    <option value="custom">-- 自定义配置 --</option>
+                    <option value="openai">OpenAI 官方 (api.openai.com)</option>
+                    <option value="deepseek">DeepSeek 深度求索 (api.deepseek.com)</option>
+                    <option value="siliconflow">SiliconFlow 硅基流动 (api.siliconflow.cn)</option>
+                    <option value="moonshot">Moonshot 月之暗面 (api.moonshot.cn)</option>
+                    <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                    <option value="ollama">本地 Ollama (localhost:11434)</option>
+                </select></div>
+            <div class="form-row"><label class="field-label" for="apiEndpoint">API 接口地址 (Base URL)</label><input
+                    autocomplete="off" id="apiEndpoint" placeholder="https://api.openai.com/v1" type="url" />
+                <p class="hint">以 /v1 结尾（如 https://api.deepseek.com/v1），无需带 /chat/completions</p>
+            </div>
+            <div class="form-row"><label class="field-label" for="apiKey">API Key (密钥)</label>
+                <div class="key-input-wrap"><input autocomplete="off" id="apiKey" placeholder="sk-..."
+                        type="password" /><button class="icon-button-sm" id="toggleKeyVisibility" title="显示/隐藏密钥"
+                        type="button">👁</button></div>
+                <p class="hint">密钥仅存储在当前浏览器的本地缓存（localStorage）中，绝不上传到任何中间服务器或随项目导出。</p>
+            </div>
+            <div class="form-row two"><label class="field-label" for="apiModel">模型名称 (Model)<input id="apiModel"
+                        placeholder="gpt-4o-mini" type="text" /></label><label class="field-label" for="apiTemp">温度
+                    (Temperature)<input id="apiTemp" max="2" min="0" step="0.1" type="number" value="0.7" /></label>
+            </div>
+            <div class="form-row"><label class="field-label" for="apiPrompt">翻译系统提示词 (System Prompt)</label><textarea
+                    id="apiPrompt" placeholder="翻译提示词..." rows="3"></textarea></div>
+            <div class="api-test-bar"><button class="button quiet" id="testApiBtn" type="button">测试接口连通性</button><span
+                    class="api-test-result" id="apiTestResult"></span></div>
+        </div>
+        <div class="modal-footer"><button class="button quiet" id="cancelOpenaiBtn" type="button">取消</button><button
+                class="button primary" id="saveOpenaiBtn" type="button">保存设置</button></div>
+    </dialog>
+    <dialog aria-labelledby="deliveryTitle" class="modal delivery-modal" id="deliveryDialog">
+        <form class="modal-header" method="dialog">
+            <div>
+                <p class="eyebrow">READY TO KEEP</p>
+                <h2 id="deliveryTitle">文件已生成</h2>
+            </div><button aria-label="关闭文件保存窗口" class="icon-button">×</button>
+        </form>
+        <div class="modal-body">
+            <p class="delivery-name" id="deliveryName"></p>
+            <p class="hint" id="deliveryMeta"></p><img alt="已生成的打印原图" class="hidden" id="deliveryImage" />
+            <p class="hint" id="deliveryHint"></p>
+            <p id="deliveryStatus" role="status"></p>
+        </div>
+        <div class="modal-footer delivery-actions"><a class="button primary" download=""
+                id="deliveryDownload">保存文件</a><button class="button hidden" id="deliveryShare"
+                type="button">系统分享</button><a class="button hidden" id="deliveryOpen" rel="noopener"
+                target="_blank">打开原图</a></div>
+    </dialog>
+    <div aria-live="polite" id="toast" role="status"></div>
+    <script>/*__SCRIPT__*/</script>
 </body>
+
 </html>
