@@ -19,12 +19,7 @@ jobs:
           node-version: '22'
       - name: Apply scoped source migration
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('tests/preset-naming-browser.py')
-          t=p.read_text().replace('\n finally:\n    pass\nexcept BaseException:\n    raise\n','\n')
-          p.write_text(t)
-          PY
+          python3 .maintenance/prepare.py
           python3 -m py_compile .maintenance/neutralize.py tests/preset-naming-browser.py
           python3 .maintenance/neutralize.py
           node --check src/app.js
